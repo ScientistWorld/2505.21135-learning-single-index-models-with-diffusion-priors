@@ -31,7 +31,7 @@ def main() -> None:
 
     for exp_name, subdir in EXPERIMENTS.items():
         exp_scores = {"results": {}}
-        for method_name in ("backprojection", "SIM-DMS", "SIM-DMFIS", "SIM-DMIS"):
+        for method_name in ("SIM-DMS", "SIM-DMFIS", "SIM-DMIS"):
             pred_path = out / subdir / f"{method_name}.pt"
             if not pred_path.exists():
                 continue

@@ -6,7 +6,7 @@ Reconstructions are compared against held-out target images. PSNR and SSIM are h
 
 ## Baselines and Targets
 
-The benchmark scores a direct Gaussian backprojection baseline and three solver variants with different compute/fidelity tradeoffs. The paper's reported FFHQ 1-bit and cubic numbers are stored in `scoring/reference.json`; the reproduced environment uses a smaller bundled digits dataset to make the same protocol inexpensive.
+The benchmark scores three solver variants with different compute/fidelity tradeoffs: partial sampling, full inversion plus sampling, and partial inversion plus sampling. The method runner also writes direct Gaussian backprojection images as diagnostics, but they are not included in `scoring/reference.json` because the paper does not report that baseline. The paper's reported FFHQ 1-bit and cubic numbers are stored in `scoring/reference.json`; the reproduced environment uses a smaller bundled digits dataset to make the same protocol inexpensive.
 
 ## Evaluation Protocol
 

@@ -11,7 +11,6 @@
         "nfe": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "backprojection": {"type": "baseline", "psnr": 0.0, "ssim": 0.0, "lpips_proxy": 1.0, "nfe": 0},
         "SIM-DMS": {"type": "proposed", "psnr": 17.14, "ssim": 0.44, "lpips_proxy": 0.48, "nfe": 50},
         "SIM-DMFIS": {"type": "proposed", "psnr": 8.48, "ssim": 0.03, "lpips_proxy": 0.90, "nfe": 150},
         "SIM-DMIS": {"type": "proposed", "psnr": 19.87, "ssim": 0.60, "lpips_proxy": 0.37, "nfe": 150}
@@ -28,7 +27,6 @@
         "nfe": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "backprojection": {"type": "baseline", "psnr": 0.0, "ssim": 0.0, "lpips_proxy": 1.0, "nfe": 0},
         "SIM-DMS": {"type": "proposed", "psnr": 14.44, "ssim": 0.51, "lpips_proxy": 0.47, "nfe": 50},
         "SIM-DMFIS": {"type": "proposed", "psnr": 8.48, "ssim": 0.03, "lpips_proxy": 0.90, "nfe": 150},
         "SIM-DMIS": {"type": "proposed", "psnr": 17.56, "ssim": 0.57, "lpips_proxy": 0.40, "nfe": 150}

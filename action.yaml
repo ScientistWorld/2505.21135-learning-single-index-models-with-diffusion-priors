@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: core_claim
-notes: "Core claim reproduced in the scaled SIM-DMIS benchmark. Validation passes and scoring/scores.json contains artifact-derived results for noisy 1-bit and cubic measurements."
+test: true
+milestone: core_claim_plus
+notes: "CPU container test: rerun artifact-based evaluation on existing outputs after scoring-contract fixes, then run validate.py --compare."
