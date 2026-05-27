@@ -1,5 +1,6 @@
-# Train/test scoring is complete.
-action: done
-gpus: 0
+# Re-run the actual method pipeline and validate core reproduction scores.
+action: submit
+gpus: 1
 test: false
-notes: "Deterministic 50/50 artifact split; 72 train metric values and 72 test metric values across 4 experiments. Train/test are non-identical and comparable; CIFAR slices are small at 4 images each but all metrics are populated and selected CIFAR cubic artifact is scored."
+milestone: secondary_claims
+notes: "Run scripts/reproduce.sh and validate.py --compare with the actual SIM-DMIS method; this should regenerate digits plus CIFAR scores supporting core_claim and secondary cubic claim."
