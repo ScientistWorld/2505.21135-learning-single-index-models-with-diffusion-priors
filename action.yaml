@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: core_claim
-notes: "Corrected protocol validated by job abe8cef3-f67; final gym is ready at core_claim, with secondary CIFAR PSNR claims not reproduced."
+notes: "Run a CIFAR-only SIM-DMIS Cs/Cs' sweep under the corrected [0,1] protocol, selecting artifact-scored SSIM-best one-bit and cubic settings while preserving the 150-NFE constraint."
