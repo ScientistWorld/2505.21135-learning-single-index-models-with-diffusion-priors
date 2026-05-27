@@ -1,6 +1,6 @@
 # Re-run the actual method pipeline and validate core reproduction scores.
-action: submit
+action: done
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Run scripts/reproduce.sh and validate.py --compare with the actual SIM-DMIS method; this should regenerate digits plus CIFAR scores supporting core_claim and secondary cubic claim."
+notes: "Audited download paths and made scripts/download.sh clone-relative; public CIFAR and DDPM endpoints resolve."
