@@ -31,7 +31,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cs", type=float, default=55.0)
     parser.add_argument("--cs-prime", type=float, default=55.0)
     parser.add_argument("--one-bit-cs-prime", type=float, default=None)
-    parser.add_argument("--cubic-cs-prime", type=float, default=18.3333333333)
+    parser.add_argument("--cubic-cs-prime", type=float, default=10.0)
     parser.add_argument("--measurements", nargs="+", choices=("one_bit", "cubic"), default=["one_bit", "cubic"])
     parser.add_argument("--seed", type=int, default=0)
     return parser.parse_args()

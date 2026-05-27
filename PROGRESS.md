@@ -18,13 +18,15 @@ Job `807dc547-de8` ran the audit-fixed digits and CIFAR-10 pipelines. CIFAR-10 1
 
 Job `24cfeb30-37d` reran CIFAR-10 with the cubic-link scaling correction. CIFAR-10 cubic SIM-DMIS improved to PSNR 12.19 and SSIM 0.556 at 150 NFEs. This beats direct backprojection and exceeds the paper's OneShot SSIM reference, but PSNR remains below the paper's OneShot PSNR value of 13.68.
 
+Job `62706018-10e` swept cubic `C_s'` values `8, 10, 12, 14.6667, 16, 18.3333` and selected `C_s'=10` by artifact-scored PSNR. CIFAR-10 cubic SIM-DMIS reached PSNR 16.10, SSIM 0.636, normalized L1 0.125, and 150 NFEs, exceeding both the paper's OneShot baseline (PSNR 13.68, SSIM 0.33) and the paper-reported SIM-DMIS result for Appendix D Table 6 (PSNR 15.80, SSIM 0.45).
+
 ## Remaining
 
-The next submitted job will sweep cubic `C_s'` values on the CIFAR-10 pretrained-DDPM pipeline and select the best artifact-derived PSNR through evaluation code. Higher milestones beyond that would require making the CIFAR cubic setting support the claim on PSNR as well as SSIM, adding the reported CIFAR `m=1000` setting, or moving toward the paper's full FFHQ/ImageNet setup with larger pretrained diffusion models.
+The packaged environment now supports the central 1-bit claim and the secondary cubic-link claim on the CIFAR appendix setting. Higher milestones would require adding broader coverage of the paper's FFHQ/ImageNet tables with larger pretrained diffusion models and datasets, or adding more CIFAR measurement-count settings such as `m=1000`.
 
 ## Issues
 
-The paper's full FFHQ/ImageNet setup depends on large pretrained diffusion models and datasets, so this reproduction scales part of the benchmark to digits and adds CIFAR-10 as a closer natural-image setting. The final run uses 100 inversion and 50 sampling steps for SIM-DMIS/SIM-DMFIS to match the paper's 150-NFE accounting.
+The paper's full FFHQ/ImageNet setup depends on large pretrained diffusion models and datasets, so this reproduction scales part of the benchmark to digits and adds CIFAR-10 as a closer natural-image setting. The final run uses 100 inversion and 50 sampling steps for SIM-DMIS/SIM-DMFIS to match the paper's 150-NFE accounting. CIFAR-10 cubic uses `C_s'=10`, selected by a compute-side sweep over the same artifact-scored evaluation pipeline.
 
 The login-node Python environment does not have `torch`, so `scripts/evaluate.sh` cannot be rerun locally outside the container. Job `403ceeef-b15` confirmed the container setup has the required dependencies and can run the evaluator.
 

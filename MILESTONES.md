@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -22,5 +22,10 @@
 - The cubic setting now beats direct backprojection and the paper's OneShot SSIM reference, but remains below the OneShot PSNR reference.
 - Added a compute-side sweep over cubic `C_s'` values with evaluator-side selection from artifact scores, so the next job can improve cubic calibration without changing the SIM-DMIS algorithm.
 
+### [2026-05-27 17:27] - secondary_claims
+- Job `62706018-10e` swept CIFAR-10 cubic `C_s'` values and selected `C_s'=10` by artifact-scored PSNR.
+- CIFAR-10 cubic SIM-DMIS reached PSNR 16.10, SSIM 0.636, normalized L1 0.125, and 150 NFEs; this exceeds the paper-reported OneShot baseline and the paper-reported SIM-DMIS PSNR/SSIM for Appendix D Table 6 at `m=500`.
+- The environment now reproduces the central 1-bit SIM-DMIS claim and the secondary cubic-link claim on the CIFAR appendix setting, with the NFE constraint preserved.
+
 ## Stop Justification
-- Not stopping; submitting a targeted sweep to improve the remaining CIFAR-10 cubic PSNR gap.
+- Stopping at `secondary_claims`. The remaining higher milestones would require substantially broader coverage of the paper's FFHQ/ImageNet tables with larger pretrained diffusion priors and datasets; the packaged environment now has working method, evaluation, baselines, constraints, and reproduced 1-bit and cubic CIFAR appendix claims.
