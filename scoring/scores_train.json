@@ -1,0 +1,134 @@
+{
+  "slice": "train",
+  "split_version": "anti_shortcut_sample_split_v1",
+  "output_dirs": [
+    "outputs/digits",
+    "outputs/cifar"
+  ],
+  "experiments": {
+    "digits_cubic": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMFIS": {
+          "psnr": 8.229238017301022,
+          "ssim": 0.23005810379981995,
+          "normalized_l1": 0.2860925495624542,
+          "median_psnr": 8.277077674865723,
+          "p25_psnr": 7.947998046875,
+          "nfe": 150.0
+        },
+        "SIM-DMIS": {
+          "psnr": 10.434875717220258,
+          "ssim": 0.5967434048652649,
+          "normalized_l1": 0.21126781404018402,
+          "median_psnr": 10.986380577087402,
+          "p25_psnr": 9.944250106811523,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 10.962597607815034,
+          "ssim": 0.6500838994979858,
+          "normalized_l1": 0.19542644917964935,
+          "median_psnr": 11.526605606079102,
+          "p25_psnr": 10.562294960021973,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.235318581360577,
+          "ssim": 0.2316620647907257,
+          "normalized_l1": 0.2858497202396393,
+          "median_psnr": 8.28103256225586,
+          "p25_psnr": 7.963397979736328,
+          "nfe": 0.0
+        }
+      }
+    },
+    "digits_one_bit": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMFIS": {
+          "psnr": 8.047471392877217,
+          "ssim": 0.2868722677230835,
+          "normalized_l1": 0.2957126498222351,
+          "median_psnr": 7.984475135803223,
+          "p25_psnr": 7.858333587646484,
+          "nfe": 150.0
+        },
+        "SIM-DMIS": {
+          "psnr": 11.796113296080975,
+          "ssim": 0.7160714268684387,
+          "normalized_l1": 0.16489644348621368,
+          "median_psnr": 11.92767333984375,
+          "p25_psnr": 10.698970794677734,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 11.802342787422852,
+          "ssim": 0.712571918964386,
+          "normalized_l1": 0.1667817384004593,
+          "median_psnr": 11.862709999084473,
+          "p25_psnr": 10.70893669128418,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.109077487551536,
+          "ssim": 0.2980901598930359,
+          "normalized_l1": 0.2931023836135864,
+          "median_psnr": 8.046359062194824,
+          "p25_psnr": 7.8686628341674805,
+          "nfe": 0.0
+        }
+      }
+    },
+    "cifar10_cubic": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 4,
+      "results": {
+        "SIM-DMIS": {
+          "psnr": 12.576649927139929,
+          "ssim": 0.6451020836830139,
+          "normalized_l1": 0.1786964386701584,
+          "median_psnr": 13.165409088134766,
+          "p25_psnr": 11.82447624206543,
+          "nfe": 150.0
+        },
+        "backprojection": {
+          "psnr": 10.179794035781907,
+          "ssim": 0.010542589239776134,
+          "normalized_l1": 0.26089149713516235,
+          "median_psnr": 10.649965286254883,
+          "p25_psnr": 9.659489631652832,
+          "nfe": 0.0
+        }
+      }
+    },
+    "cifar10_one_bit": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 4,
+      "results": {
+        "SIM-DMIS": {
+          "psnr": 15.074073705863086,
+          "ssim": 0.6138608455657959,
+          "normalized_l1": 0.13979999721050262,
+          "median_psnr": 15.847207069396973,
+          "p25_psnr": 14.687304496765137,
+          "nfe": 150.0
+        },
+        "backprojection": {
+          "psnr": 12.069221771712193,
+          "ssim": 0.011232899501919746,
+          "normalized_l1": 0.21494996547698975,
+          "median_psnr": 12.3643217086792,
+          "p25_psnr": 10.32540512084961,
+          "nfe": 0.0
+        }
+      }
+    }
+  }
+}
