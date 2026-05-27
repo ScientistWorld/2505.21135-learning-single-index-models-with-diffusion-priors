@@ -13,5 +13,10 @@ set -e
 
 cd /home/user
 
-bash scripts/reproduce.sh
-python validate.py --compare
+rm -f scoring/scores_train.json scoring/scores_test.json
+
+bash scripts/evaluate_train.sh outputs/digits
+bash scripts/evaluate_train.sh outputs/cifar --append
+
+bash scripts/evaluate_test.sh outputs/digits
+bash scripts/evaluate_test.sh outputs/cifar --append

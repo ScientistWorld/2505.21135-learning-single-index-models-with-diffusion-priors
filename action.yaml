@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration submits the scoring job.
+# Once action is set to submit, STOP immediately after committing.
+action: submit
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Improvements: added lower-tail PSNR metrics, metric schema coverage checks, and explicit train/test slice metadata. Notes: Python evaluators not run in this design-only pass; runner should verify torch.quantile availability and scorer acceptance of metadata."
+notes: "Run CPU-only train/test evaluators over existing digits and CIFAR output artifacts; populate scores_train.json and scores_test.json."
