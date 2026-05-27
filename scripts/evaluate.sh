@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+OUTPUT_DIR="${1:-outputs/digits}"
+python -m eval.evaluate_outputs --output-dir "$OUTPUT_DIR" --scores scoring/scores.json

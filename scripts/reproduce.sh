@@ -18,7 +18,4 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/method.sh --output-dir outputs/digits --epochs 30 --test-count 32 --measurement-ratio 0.5 --steps 50

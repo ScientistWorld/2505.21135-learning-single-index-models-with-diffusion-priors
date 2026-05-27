@@ -1,15 +1,13 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Reconstructions are compared against held-out target images. PSNR and SSIM are higher-is-better image fidelity metrics. The scaled benchmark uses a normalized L1 perceptual proxy named `lpips_proxy`, lower is better, because LPIPS is not meaningful for 8x8 grayscale digits. `nfe` records the number of neural function evaluations and is a constraint metric: lower is better for comparable fidelity.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The benchmark scores a direct Gaussian backprojection baseline and three solver variants with different compute/fidelity tradeoffs. The paper's reported FFHQ 1-bit and cubic numbers are stored in `scoring/reference.json`; the reproduced environment uses a smaller bundled digits dataset to make the same protocol inexpensive.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run the method to write target images and reconstructions under `outputs/digits`, then run `scripts/evaluate.sh outputs/digits`. The evaluator reads those artifacts and writes `scoring/scores.json`. The default setting uses fixed seeds, noisy 1-bit and cubic measurements with Gaussian noise standard deviation 0.05, and a measurement ratio of 0.5 on 8x8 images.

@@ -17,4 +17,8 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+OUTPUT_DIR="${1:-outputs/digits}"
+if [ ! -e "$OUTPUT_DIR/manifest.json" ]; then
+  python -m method.run_digits --output-dir "$OUTPUT_DIR" --epochs 1 --test-count 8 --steps 5
+fi
+bash scripts/evaluate.sh "$OUTPUT_DIR"

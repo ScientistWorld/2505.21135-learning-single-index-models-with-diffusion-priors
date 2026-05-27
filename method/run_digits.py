@@ -1,0 +1,146 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+
+from data.digits_sim import (
+    backproject,
+    flatten_unit,
+    make_measurements,
+    save_image_grid,
+    test_images,
+    train_loader,
+    unflatten_from_unit,
+)
+from method.diffusion import VPSchedule, X0Predictor, sim_dmfis, sim_dmis, sim_dms, train_step
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-dir", default="outputs/digits")
+    parser.add_argument("--epochs", type=int, default=30)
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--lr", type=float, default=2e-3)
+    parser.add_argument("--test-count", type=int, default=32)
+    parser.add_argument("--measurement-ratio", type=float, default=0.5)
+    parser.add_argument("--sigma", type=float, default=0.05)
+    parser.add_argument("--steps", type=int, default=50)
+    parser.add_argument("--cs", type=float, default=55.0)
+    parser.add_argument("--cs-prime", type=float, default=55.0)
+    parser.add_argument("--seed", type=int, default=0)
+    return parser.parse_args()
+
+
+def reconstruct_all(
+    model: X0Predictor,
+    x: torch.Tensor,
+    measurement: str,
+    args: argparse.Namespace,
+    schedule: VPSchedule,
+) -> dict[str, torch.Tensor | int]:
+    x_unit = flatten_unit(x)
+    norms = x.reshape(x.shape[0], -1).norm(dim=1)
+    a, y = make_measurements(
+        x_unit,
+        ratio=args.measurement_ratio,
+        model=measurement,
+        sigma=args.sigma,
+        seed=args.seed + (11 if measurement == "one_bit" else 23),
+    )
+    proxy = backproject(a, y)
+    proxy_norm = proxy.norm(dim=1, keepdim=True).clamp_min(1e-8)
+    proxy_unit = proxy / proxy_norm
+    m = y.shape[1]
+
+    dmis = sim_dmis(
+        model,
+        proxy_unit,
+        m=m,
+        schedule=schedule,
+        inversion_steps=args.steps,
+        sampling_steps=args.steps,
+        cs=args.cs,
+        cs_prime=args.cs_prime,
+    )
+    dms = sim_dms(
+        model,
+        proxy_unit,
+        m=m,
+        schedule=schedule,
+        steps=args.steps,
+        cs=args.cs,
+        cs_prime=args.cs_prime,
+    )
+    dmfis = sim_dmfis(
+        model,
+        proxy_unit,
+        schedule=schedule,
+        steps=args.steps,
+        cs_prime=args.cs_prime,
+    )
+    return {
+        "m": m,
+        "backprojection": unflatten_from_unit(proxy_unit, norms),
+        "SIM-DMIS": unflatten_from_unit(dmis / dmis.norm(dim=1, keepdim=True).clamp_min(1e-8), norms),
+        "SIM-DMS": unflatten_from_unit(dms / dms.norm(dim=1, keepdim=True).clamp_min(1e-8), norms),
+        "SIM-DMFIS": unflatten_from_unit(dmfis / dmfis.norm(dim=1, keepdim=True).clamp_min(1e-8), norms),
+    }
+
+
+def main() -> None:
+    args = parse_args()
+    torch.manual_seed(args.seed)
+    out = Path(args.output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    schedule = VPSchedule()
+    model = X0Predictor().to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+    loader = train_loader(args.batch_size, seed=args.seed)
+    losses = []
+    model.train()
+    for epoch in range(args.epochs):
+        epoch_losses = []
+        for (batch,) in loader:
+            epoch_losses.append(train_step(model, batch.to(device), schedule, opt))
+        losses.append(sum(epoch_losses) / len(epoch_losses))
+        print(f"epoch={epoch + 1} loss={losses[-1]:.6f}", flush=True)
+
+    model.eval()
+    x = test_images(args.test_count, seed=args.seed).to(device)
+    torch.save({"state_dict": model.state_dict(), "args": vars(args)}, out / "checkpoint.pt")
+    torch.save(x.cpu(), out / "targets.pt")
+    save_image_grid(out / "targets.png", x.cpu())
+
+    manifest = {
+        "dataset": "sklearn_digits_8x8_scaled_to_minus1_1",
+        "test_count": args.test_count,
+        "measurement_ratio": args.measurement_ratio,
+        "sigma": args.sigma,
+        "steps_per_phase": args.steps,
+        "cs": args.cs,
+        "cs_prime": args.cs_prime,
+        "seed": args.seed,
+        "train_losses": losses,
+        "experiments": {},
+    }
+    for measurement in ("one_bit", "cubic"):
+        rec = reconstruct_all(model, x, measurement, args, schedule)
+        exp_dir = out / measurement
+        exp_dir.mkdir(exist_ok=True)
+        manifest["experiments"][measurement] = {"m": int(rec["m"])}
+        for name, tensor in rec.items():
+            if name == "m":
+                continue
+            torch.save(tensor.cpu(), exp_dir / f"{name}.pt")
+            save_image_grid(exp_dir / f"{name}.png", tensor.cpu())
+
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+
+
+if __name__ == "__main__":
+    main()
