@@ -21,4 +21,4 @@
 - Container CPU validation job `403ceeef-b15` reran evaluation and passed `python validate.py --compare`.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The core algorithm and two nonlinear measurement settings are packaged as a reusable scaled benchmark; full FFHQ/ImageNet reproduction remains out of scope for this lightweight environment.
+- Completed at milestone `core_claim_plus`.

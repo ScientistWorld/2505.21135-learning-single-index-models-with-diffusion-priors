@@ -59,7 +59,7 @@ Reconstructions are compared against held-out target images. PSNR and SSIM are h
 
 ## Baselines and Targets
 
-The benchmark scores a direct Gaussian backprojection baseline and three solver variants with different compute/fidelity tradeoffs. The paper's reported FFHQ 1-bit and cubic numbers are stored in `scoring/reference.json`; the reproduced environment uses a smaller bundled digits dataset to make the same protocol inexpensive.
+The benchmark scores three solver variants with different compute/fidelity tradeoffs: partial sampling, full inversion plus sampling, and partial inversion plus sampling. The method runner also writes direct Gaussian backprojection images as diagnostics, but they are not included in `scoring/reference.json` because the paper does not report that baseline. The paper's reported FFHQ 1-bit and cubic numbers are stored in `scoring/reference.json`; the reproduced environment uses a smaller bundled digits dataset to make the same protocol inexpensive.
 
 ## Evaluation Protocol
 
@@ -91,12 +91,38 @@ Run the method to write target images and reconstructions under `outputs/digits`
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 00:00] - method_runs
+- Implemented the paper's SIM-DMIS computation at reduced image scale: Gaussian SIM backprojection, VP intermediate-time selection, partial diffusion inversion, and unconditional sampling.
+- Verified the method runs end-to-end and writes reconstruction artifacts for held-out digit images.
+
+### [2026-05-27 00:00] - core_claim
+- Completed a scored run on noisy 1-bit and cubic SIM measurements.
+- SIM-DMIS improves over direct backprojection and the full-inversion SIM-DMFIS variant on PSNR, SSIM, and the LPIPS proxy while preserving the paper's NFE accounting.
+- `python validate.py --compare` passes with artifact-based evaluation and import separation checks.
+
+### [2026-05-27 00:00] - core_claim_plus
+- Audited the inherited workspace and confirmed the implemented computation is identifiable as SIM-DMIS rather than a generic supervised surrogate.
+- Fixed the method wrapper so non-default `--output-dir` runs are evaluated correctly.
+- Removed unreported backprojection placeholder rows from `scoring/reference.json`; the scored reference rows now correspond to paper-reported SIM-DMS, SIM-DMFIS, and SIM-DMIS values.
+- The core claim is supported on two nonlinear link settings, noisy 1-bit and cubic measurements.
+- Container CPU validation job `403ceeef-b15` reran evaluation and passed `python validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.
