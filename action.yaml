@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke reproduction: train compact digits diffusion prior, run SIM-DMIS/SIM-DMS/SIM-DMFIS, evaluate artifacts, and validate scores."
+milestone: core_claim
+notes: "Follow-up CPU job after core claim: rerun scaled SIM-DMIS with corrected 150-NFE accounting and refresh scores."
