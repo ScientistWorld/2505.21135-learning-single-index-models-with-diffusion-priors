@@ -1,0 +1,130 @@
+{
+  "paper": {
+    "arxiv_id": "2505.21135",
+    "title": "Learning Single Index Models with Diffusion Priors",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.033,
+    "total_cpu_hours_used": 0.033,
+    "gpu_budget": 30,
+    "duration_sec": 887.4,
+    "cost_usd": null,
+    "input_tokens": 3741174,
+    "output_tokens": 20467,
+    "cached_input_tokens": 3511552,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 3741174,
+    "num_turns": 54,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 455.0460352897644,
+      "building": 0.12865519523620605,
+      "installing": 198.20498156547546,
+      "waiting": 166.6618778705597
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1779899727.0833328,
+      "finished_at": 1779900614.5188713,
+      "duration_sec": 887.4,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.033,
+      "time_breakdown": {
+        "working": 455.0460352897644,
+        "building": 0.12865519523620605,
+        "installing": 198.20498156547546,
+        "waiting": 166.6618778705597
+      },
+      "cost_usd": null,
+      "input_tokens": 3741174,
+      "output_tokens": 20467,
+      "cached_input_tokens": 3511552,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 3741174,
+      "num_turns": 54,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 44,
+        "file_edit": 10
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "1bf1faa8-997",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "a08873de",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.0,
+          "submitted_at": 1779900488.4306803,
+          "started_at": 1779900496.2906609,
+          "completed_at": 1779900556.3271651
+        },
+        {
+          "run_id": "9055ca4a-7b3",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "c7f2dcd1",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.1,
+          "submitted_at": 1779900281.805688,
+          "started_at": 1779900316.0917175,
+          "completed_at": 1779900376.1820781
+        }
+      ],
+      "progress_log": "### [2026-05-27 00:00] - none\n- Read the paper and identified SIM-DMIS as the core algorithm.\n- Implemented scaled method/evaluation code and prepared the first compute job.\n\n### [2026-05-27 16:55] - core_claim\n- Job `9055ca4a-7b3` ran the SIM-DMIS pipeline end to end on 1-bit and cubic nonlinear measurements.\n- SIM-DMIS improved substantially over direct backprojection and full inversion on both scaled experiments.\n\n### [2026-05-27 16:58] - core_claim\n- Job `1bf1faa8-997` reran the pipeline with corrected 150-NFE accounting.\n- `python validate.py --compare` passed, and final scores are written in `scoring/scores.json`."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

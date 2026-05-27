@@ -17,4 +17,4 @@
 - `python validate.py --compare` passed, and final scores are written in `scoring/scores.json`.
 
 ## Stop Justification
-- Stopping at `core_claim`: the paper's actual algorithmic pipeline is implemented and supports the central claim on a scaled, reusable benchmark. Higher milestones require substantially larger FFHQ/ImageNet pretrained-model reproduction.
+- Completed at milestone `core_claim`.
