@@ -47,4 +47,4 @@
 - Tightened method-safe guidance text in the scoring documents without changing the benchmark metrics or reproduced scores.
 
 ## Stop Justification
-- Final verifier accepted `core_claim`. The gym is usable, with the documented limitation that the reproduction is scaled from the full FFHQ/ImageNet setting and corrected CIFAR PSNR remains below the paper's stronger published values.
+- Completed at milestone `core_claim`.
