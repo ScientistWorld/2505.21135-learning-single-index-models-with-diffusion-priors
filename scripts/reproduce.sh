@@ -19,5 +19,5 @@ set -e
 cd /home/user
 
 bash scripts/method.sh --output-dir outputs/digits --epochs 30 --test-count 32 --measurement-ratio 0.5 --steps 50
-python -m method.run_cifar --output-dir outputs/cifar --test-count 8 --batch-size 4 --m 500 --steps 50 --inversion-steps 100 --sampling-steps 50
+python -m method.run_cifar --output-dir outputs/cifar --test-count 8 --batch-size 4 --m 500 --steps 50 --inversion-steps 100 --sampling-steps 50 --cubic-cs-prime 18.3333333333
 bash scripts/evaluate.sh outputs/cifar --append

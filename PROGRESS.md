@@ -4,7 +4,7 @@
 
 Implemented a scaled SIM-DMIS reproduction for 8x8 digit images. The code includes a compact VP diffusion prior, Gaussian SIM measurement generation, backprojection, SIM-DMS, SIM-DMFIS, SIM-DMIS, and independent artifact-based evaluation.
 
-Added a closer CIFAR-10 path using the public `google/ddpm-cifar10-32` diffusion prior and the paper's CIFAR appendix measurement setting (`m=500`, 150 total NFEs for SIM-DMIS). Audit fixes removed compute-time downloads, renamed the L1 proxy metric honestly, switched inversion to a DM2M-style multistep update, and removed post-hoc norm matching from CIFAR diffusion outputs. This is pending compute validation.
+Added a closer CIFAR-10 path using the public `google/ddpm-cifar10-32` diffusion prior and the paper's CIFAR appendix measurement setting (`m=500`, 150 total NFEs for SIM-DMIS). Audit fixes removed compute-time downloads, renamed the L1 proxy metric honestly, switched inversion to a DM2M-style multistep update, and removed post-hoc norm matching from CIFAR diffusion outputs.
 
 ## Results
 
@@ -14,9 +14,11 @@ The evaluator wrote `scoring/scores.json` and `python validate.py --compare` pas
 
 Job `403ceeef-b15` reran `scripts/evaluate.sh outputs/digits` inside the compute container after the audit fixes. It exited with code 0, rewrote `scoring/scores.json`, and `python validate.py --compare` again passed all scoring and import-separation checks.
 
+Job `807dc547-de8` ran the audit-fixed digits and CIFAR-10 pipelines. CIFAR-10 1-bit SIM-DMIS reached PSNR 14.72 and SSIM 0.627 at 150 NFEs, above direct backprojection (PSNR 11.11, SSIM 0.017) and above the paper-reported QCS-SGM/DPS baselines for PSNR/SSIM at `m=500`. CIFAR-10 cubic SIM-DMIS reached only PSNR 7.26, below backprojection PSNR 11.11, so cubic scaling needs another iteration.
+
 ## Remaining
 
-The next submitted job will rerun the corrected digits pipeline and the new CIFAR-10 pretrained-DDPM pipeline. If CIFAR completes and scores are appended, the workspace can restore `core_claim_plus`. Higher milestones beyond that would require moving toward the paper's full FFHQ/ImageNet setup with larger pretrained diffusion models or adding the reported CIFAR m=1000 setting.
+The next submitted job will rerun only the CIFAR-10 pretrained-DDPM pipeline with a lower cubic `C_s'` derived from the cubic link's scalar factor. Higher milestones beyond that would require making the CIFAR cubic setting support the claim, adding the reported CIFAR `m=1000` setting, or moving toward the paper's full FFHQ/ImageNet setup with larger pretrained diffusion models.
 
 ## Issues
 

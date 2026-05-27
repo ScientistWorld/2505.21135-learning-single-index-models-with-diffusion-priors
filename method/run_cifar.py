@@ -30,6 +30,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sampling-steps", type=int, default=50)
     parser.add_argument("--cs", type=float, default=55.0)
     parser.add_argument("--cs-prime", type=float, default=55.0)
+    parser.add_argument("--one-bit-cs-prime", type=float, default=None)
+    parser.add_argument("--cubic-cs-prime", type=float, default=18.3333333333)
     parser.add_argument("--seed", type=int, default=0)
     return parser.parse_args()
 
@@ -57,7 +59,11 @@ def _run_measurement(
         )
         proxy = backproject(a, y)
         proxy_unit = proxy / proxy.norm(dim=1, keepdim=True).clamp_min(1e-8)
-        dmis = sim_dmis_diffusers(prior, proxy, args.m, args.inversion_steps, args.sampling_steps, args.cs, args.cs_prime)
+        if measurement == "cubic":
+            cs_prime = args.cubic_cs_prime
+        else:
+            cs_prime = args.one_bit_cs_prime if args.one_bit_cs_prime is not None else args.cs_prime
+        dmis = sim_dmis_diffusers(prior, proxy, args.m, args.inversion_steps, args.sampling_steps, args.cs, cs_prime)
         cast_outputs = outputs  # helps static readers; all non-m entries are lists.
         cast_outputs["backprojection"].append(proxy_unit.reshape(-1, 3, 32, 32).clamp(-1.0, 1.0).cpu())  # type: ignore[index, union-attr]
         cast_outputs["SIM-DMIS"].append(dmis.reshape(-1, 3, 32, 32).clamp(-1.0, 1.0).cpu())  # type: ignore[index, union-attr]
@@ -85,6 +91,8 @@ def main() -> None:
         "sampling_steps": args.sampling_steps,
         "cs": args.cs,
         "cs_prime": args.cs_prime,
+        "one_bit_cs_prime": args.one_bit_cs_prime if args.one_bit_cs_prime is not None else args.cs_prime,
+        "cubic_cs_prime": args.cubic_cs_prime,
         "seed": args.seed,
         "experiments": {},
     }
