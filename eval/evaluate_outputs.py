@@ -9,9 +9,9 @@ import torch
 from eval.metrics import evaluate_pair
 
 
-EXPERIMENTS = {
-    "digits_one_bit": "one_bit",
-    "digits_cubic": "cubic",
+DATASET_PREFIX = {
+    "sklearn_digits_8x8_scaled_to_minus1_1": "digits",
+    "cifar10_32x32_pretrained_ddpm": "cifar10",
 }
 
 
@@ -19,6 +19,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="outputs/digits")
     parser.add_argument("--scores", default="scoring/scores.json")
+    parser.add_argument("--append", action="store_true", help="merge this output directory into an existing scores file")
     return parser.parse_args()
 
 
@@ -27,11 +28,18 @@ def main() -> None:
     out = Path(args.output_dir)
     target = torch.load(out / "targets.pt", map_location="cpu")
     manifest = json.loads((out / "manifest.json").read_text())
-    scores: dict[str, dict[str, dict[str, dict[str, float]]]] = {"experiments": {}}
+    path = Path(args.scores)
+    if args.append and path.exists():
+        scores: dict[str, dict] = json.loads(path.read_text())
+        scores.setdefault("experiments", {})
+    else:
+        scores = {"experiments": {}}
 
-    for exp_name, subdir in EXPERIMENTS.items():
+    prefix = DATASET_PREFIX.get(manifest.get("dataset", ""), "run")
+    for subdir in manifest.get("experiments", {}):
+        exp_name = f"{prefix}_{subdir}"
         exp_scores = {"results": {}}
-        for method_name in ("SIM-DMS", "SIM-DMFIS", "SIM-DMIS"):
+        for method_name in ("backprojection", "SIM-DMS", "SIM-DMFIS", "SIM-DMIS"):
             pred_path = out / subdir / f"{method_name}.pt"
             if not pred_path.exists():
                 continue
@@ -46,7 +54,6 @@ def main() -> None:
             exp_scores["results"][method_name] = metrics
         scores["experiments"][exp_name] = exp_scores
 
-    path = Path(args.scores)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))

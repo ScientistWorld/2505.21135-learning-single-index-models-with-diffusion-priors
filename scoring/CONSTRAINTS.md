@@ -2,11 +2,11 @@
 
 ## Model And Prior
 
-Use the provided 8x8 grayscale digits diffusion-prior setting and the same image dimensionality. Do not switch to a larger pretrained image generator, a classifier-conditioned generator, or external image priors; those would change the resource scale rather than improve the recovery method.
+Use the provided 8x8 grayscale digits prior for the digits experiments and the provided CIFAR-10 32x32 pretrained DDPM prior for the CIFAR experiments. Do not switch to larger external generators, classifier-conditioned generators, or additional image priors; those would change the resource scale rather than improve the recovery method.
 
 ## Data
 
-Use only the sklearn bundled digits dataset through `data/digits_sim.py`. Do not add external labeled or unlabeled image datasets for training or evaluation.
+Use only the sklearn bundled digits dataset through `data/digits_sim.py` and CIFAR-10 through `data/cifar10_sim.py`. Do not add other labeled or unlabeled image datasets for training or evaluation.
 
 ## Measurements
 
@@ -14,7 +14,7 @@ Keep the Gaussian sensing matrix distribution, measurement ratio, noise level, a
 
 ## Compliance Checklist
 
-- [ ] Uses only the bundled sklearn digits data
-- [ ] Keeps 8x8 grayscale image dimensionality
+- [ ] Uses only the bundled sklearn digits data and downloaded CIFAR-10 data
+- [ ] Keeps the selected benchmark's fixed image dimensionality
 - [ ] Uses the fixed Gaussian 1-bit and cubic measurement protocols
 - [ ] Does not use external pretrained image generators or datasets

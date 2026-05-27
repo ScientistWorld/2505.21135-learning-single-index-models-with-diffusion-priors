@@ -27,4 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 OUTPUT_DIR="${1:-outputs/digits}"
-python -m eval.evaluate_outputs --output-dir "$OUTPUT_DIR" --scores scoring/scores.json
+if [ "$#" -gt 0 ]; then
+  shift
+fi
+python -m eval.evaluate_outputs --output-dir "$OUTPUT_DIR" --scores scoring/scores.json "$@"

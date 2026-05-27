@@ -53,15 +53,13 @@ def reconstruct_all(
         seed=args.seed + (11 if measurement == "one_bit" else 23),
     )
     proxy = backproject(a, y)
-    proxy_norm = proxy.norm(dim=1, keepdim=True).clamp_min(1e-8)
-    proxy_unit = proxy / proxy_norm
     m = y.shape[1]
     inversion_steps = args.inversion_steps if args.inversion_steps is not None else 2 * args.steps
     sampling_steps = args.sampling_steps if args.sampling_steps is not None else args.steps
 
     dmis = sim_dmis(
         model,
-        proxy_unit,
+        proxy,
         m=m,
         schedule=schedule,
         inversion_steps=inversion_steps,
@@ -71,7 +69,7 @@ def reconstruct_all(
     )
     dms = sim_dms(
         model,
-        proxy_unit,
+        proxy,
         m=m,
         schedule=schedule,
         steps=args.steps,
@@ -80,7 +78,7 @@ def reconstruct_all(
     )
     dmfis = sim_dmfis(
         model,
-        proxy_unit,
+        proxy,
         schedule=schedule,
         steps=inversion_steps,
         sampling_steps=sampling_steps,
@@ -88,7 +86,7 @@ def reconstruct_all(
     )
     return {
         "m": m,
-        "backprojection": unflatten_from_unit(proxy_unit, norms),
+        "backprojection": unflatten_from_unit(proxy / proxy.norm(dim=1, keepdim=True).clamp_min(1e-8), norms),
         "SIM-DMIS": unflatten_from_unit(dmis / dmis.norm(dim=1, keepdim=True).clamp_min(1e-8), norms),
         "SIM-DMS": unflatten_from_unit(dms / dms.norm(dim=1, keepdim=True).clamp_min(1e-8), norms),
         "SIM-DMFIS": unflatten_from_unit(dmfis / dmfis.norm(dim=1, keepdim=True).clamp_min(1e-8), norms),
@@ -111,7 +109,9 @@ def main() -> None:
     for epoch in range(args.epochs):
         epoch_losses = []
         for (batch,) in loader:
-            epoch_losses.append(train_step(model, batch.to(device), schedule, opt))
+            # The SIM measurements identify only direction. Train the scaled
+            # diffusion prior in that same unit-sphere representation.
+            epoch_losses.append(train_step(model, flatten_unit(batch.to(device)), schedule, opt))
         losses.append(sum(epoch_losses) / len(epoch_losses))
         print(f"epoch={epoch + 1} loss={losses[-1]:.6f}", flush=True)
 

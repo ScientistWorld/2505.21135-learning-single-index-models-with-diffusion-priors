@@ -9,15 +9,26 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0 GB
-# Estimated disk usage after extraction: 0 GB
-#
-# This reproduction uses only bundled package data, so there are no remote
-# assets to fetch. The script is kept for the standard environment contract.
+# Estimated total download size: 0.31 GB
+# Estimated disk usage after extraction: 0.49 GB
 
 set -e
 
 cd /home/user
 
 mkdir -p data/downloads
-echo "No external downloads are required. The scaled reproduction uses sklearn's bundled digits dataset."
+
+if [ ! -s data/downloads/cifar-10/test_batch ]; then
+  tmp="data/downloads/cifar-10-python.tar.gz"
+  [ -s "$tmp" ] || curl -L --fail --retry 3 -o "$tmp" https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
+  tar -xzf "$tmp" -C data/downloads
+  rm -rf data/downloads/cifar-10
+  mv data/downloads/cifar-10-batches-py data/downloads/cifar-10
+fi
+
+mkdir -p data/downloads/ddpm-cifar10-32
+for f in config.json scheduler_config.json model_index.json diffusion_pytorch_model.safetensors; do
+  [ -s "data/downloads/ddpm-cifar10-32/$f" ] || \
+    curl -L --fail --retry 3 -o "data/downloads/ddpm-cifar10-32/$f" \
+      "https://huggingface.co/google/ddpm-cifar10-32/resolve/main/$f"
+done

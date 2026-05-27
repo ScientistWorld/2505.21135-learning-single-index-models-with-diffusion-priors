@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system torch scikit-learn pillow
+uv pip install --system torch scikit-learn pillow diffusers safetensors
