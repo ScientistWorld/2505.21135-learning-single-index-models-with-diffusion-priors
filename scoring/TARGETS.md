@@ -9,21 +9,21 @@ Tests reconstruction quality from noisy binary nonlinear measurements under a fi
 
 ## Primary: digits_cubic
 
-Tests reconstruction quality from noisy cubic nonlinear measurements under the same fixed image prior and measurement budget.
+Tests reconstruction quality from noisy cubic nonlinear measurements under the same fixed data resource and measurement budget.
 - **Metric**: `psnr` (higher is better)
 - **Constraint**: `nfe` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/digits`
 
 ## Primary: cifar10_one_bit
 
-Tests the same binary nonlinear recovery task on the paper's CIFAR-10 appendix setting with a pretrained 32x32 diffusion prior.
+Tests the same binary nonlinear recovery task on the 32x32 CIFAR-10 natural-image setting.
 - **Metric**: `ssim` (higher is better); `psnr` remains a scored benefit metric.
 - **Constraint**: `nfe` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/cifar --append`
 
 ## Primary: cifar10_cubic
 
-Tests cubic nonlinear recovery on CIFAR-10 with the same fixed measurement count and pretrained diffusion prior.
+Tests cubic nonlinear recovery on CIFAR-10 with the same fixed measurement count.
 - **Metric**: `ssim` (higher is better); `psnr` remains a scored benefit metric.
 - **Constraint**: `nfe` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/cifar --append`

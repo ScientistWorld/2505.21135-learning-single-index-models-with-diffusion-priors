@@ -87,6 +87,16 @@ def _reference_metrics(reference: dict, exp_name: str) -> set[str]:
     return set(metrics)
 
 
+def _reference_methods(reference: dict, exp_name: str) -> set[str] | None:
+    exp_ref = reference.get("experiments", {}).get(exp_name)
+    if exp_ref is None:
+        return None
+    results = exp_ref.get("results", {})
+    if not isinstance(results, dict):
+        return None
+    return set(results)
+
+
 def _check_metric_coverage(exp_name: str, method_name: str, metrics: dict[str, float], reference: dict) -> None:
     missing = sorted(_reference_metrics(reference, exp_name) - set(metrics))
     if missing:
@@ -169,6 +179,11 @@ def _evaluate_output_dir(output_dir: Path, train_scores_path: Path, reference: d
         exp_name = f"{prefix}_{subdir}"
         expected = _expected_methods(train_scores_path, exp_name)
         pred_files = {path.stem: path for path in _prediction_files(exp_dir)}
+        allowed_methods = _reference_methods(reference, exp_name)
+        if allowed_methods is not None:
+            pred_files = {name: path for name, path in pred_files.items() if name in allowed_methods}
+            if expected is not None:
+                expected = expected & allowed_methods
         method_names = sorted(expected) if expected is not None else sorted(pred_files)
         missing = [name for name in method_names if name not in pred_files]
         if missing:

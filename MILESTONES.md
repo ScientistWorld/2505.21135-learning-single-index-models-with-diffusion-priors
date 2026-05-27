@@ -41,5 +41,10 @@
 - Fixed `scoring/reference.json` so the scaled cubic reference no longer lists SIM-DMFIS numbers copied from the 1-bit FFHQ table; FFHQ cubic Table 2 does not report SIM-DMFIS.
 - Prepared a CIFAR-only compute sweep over the paper's `C_s` and `C_s'` scaling parameters under the corrected `[0, 1]` protocol to try improving the appendix reproduction while preserving SIM-DMIS and the 150-NFE constraint.
 
+### [2026-05-27 18:14] - core_claim
+- Final verification found the claimed milestone justified: the implemented method is the paper's SIM-DMIS computation, evaluation reads artifacts, and validation passes.
+- Fixed train/test evaluators so they filter diagnostic artifacts to the same scoring contract as the main evaluator.
+- Tightened method-safe guidance text in the scoring documents without changing the benchmark metrics or reproduced scores.
+
 ## Stop Justification
-- Not stopping; continuing from verified `core_claim` with a CIFAR scaling sweep aimed at improving the appendix reproduction.
+- Final verifier accepted `core_claim`. The gym is usable, with the documented limitation that the reproduction is scaled from the full FFHQ/ImageNet setting and corrected CIFAR PSNR remains below the paper's stronger published values.

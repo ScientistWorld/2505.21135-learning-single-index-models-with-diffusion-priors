@@ -1,8 +1,8 @@
 # Scientist Constraints
 
-## Model And Prior
+## Fixed Resources
 
-Use the provided 8x8 grayscale digits prior for the digits experiments and the provided CIFAR-10 32x32 pretrained DDPM prior for the CIFAR experiments. Do not switch to larger external generators, classifier-conditioned generators, or additional image priors; those would change the resource scale rather than improve the recovery method.
+Use the provided 8x8 grayscale digits resource for the digits experiments and the provided CIFAR-10 32x32 image-prior resource for the CIFAR experiments. Do not switch to larger external generators, classifier-conditioned generators, or additional image priors; those would change the resource scale rather than improve the recovery method.
 
 ## Data
 

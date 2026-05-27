@@ -86,6 +86,16 @@ def _reference_metrics(reference: dict, exp_name: str) -> set[str]:
     return set(metrics)
 
 
+def _reference_methods(reference: dict, exp_name: str) -> set[str] | None:
+    exp_ref = reference.get("experiments", {}).get(exp_name)
+    if exp_ref is None:
+        return None
+    results = exp_ref.get("results", {})
+    if not isinstance(results, dict):
+        return None
+    return set(results)
+
+
 def _check_metric_coverage(exp_name: str, method_name: str, metrics: dict[str, float], reference: dict) -> None:
     missing = sorted(_reference_metrics(reference, exp_name) - set(metrics))
     if missing:
@@ -162,8 +172,11 @@ def _evaluate_output_dir(output_dir: Path, reference: dict) -> dict:
             "num_samples": int(indices.numel()),
             "results": {},
         }
+        allowed_methods = _reference_methods(reference, exp_name)
         for pred_path in _prediction_files(exp_dir):
             method_name = pred_path.stem
+            if allowed_methods is not None and method_name not in allowed_methods:
+                continue
             pred = torch.load(pred_path, map_location="cpu")
             if int(pred.shape[0]) != int(target.shape[0]):
                 raise ValueError(f"{pred_path} has {pred.shape[0]} samples but targets have {target.shape[0]}")

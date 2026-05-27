@@ -4,13 +4,13 @@
 
 The benchmark asks how to reconstruct images from semi-parametric single-index measurements with unknown or inconvenient nonlinear links. Improvements should target the inverse-problem recovery procedure under the fixed measurement protocol.
 
-## Core Contribution
+## Allowed Direction
 
-The paper's contribution is using a diffusion prior through backprojection, intermediate-time interpretation, inversion, and sampling. Future work should remain in this approach family: diffusion-prior recovery from nonlinear compressed measurements.
+Future work should stay within learned-image-prior recovery for nonlinear compressed measurements. The goal is to improve the recovery procedure under the fixed data, prior-resource, and measurement budgets rather than changing the task or scaling up resources.
 
 ## Approach Scope
 
-Scientists may modify the time selection, scaling, inversion solver, sampler, denoiser training, or how the backprojection proxy is incorporated. The method should still use the provided diffusion-prior recovery setting rather than changing the task into supervised image-to-image regression.
+Scientists may modify the recovery procedure, calibration choices, solver details, or how measurement information is incorporated. The method should still use the provided image-prior recovery setting rather than changing the task into supervised image-to-image regression.
 
 ## Out Of Bounds
 
