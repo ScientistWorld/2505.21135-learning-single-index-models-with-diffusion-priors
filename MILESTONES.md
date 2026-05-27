@@ -29,7 +29,7 @@
 
 ### [2026-05-27 18:10] - method_runs
 - A continuation audit identified that the previous CIFAR run generated measurements from `[-1, 1]` images, while Appendix D states CIFAR pixels are normalized to `[0, 1]`.
-- Updated CIFAR loading, measurement artifacts, and evaluation range to `[0, 1]`; added windowed SSIM, per-image PSNR quantiles, and optional LPIPS evaluation.
+- Updated CIFAR loading, measurement artifacts, and evaluation range to `[0, 1]`; added windowed SSIM and per-image PSNR quantiles while documenting LPIPS as an unscored paper metric for this lightweight gym.
 - Downgraded the active milestone pending a fresh compute job under the corrected protocol.
 
 ## Stop Justification

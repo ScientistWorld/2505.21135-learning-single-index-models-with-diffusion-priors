@@ -2,11 +2,11 @@
 
 ## Metrics
 
-Reconstructions are compared against held-out target images. PSNR and SSIM are higher-is-better image fidelity metrics. The scaled benchmark also reports `normalized_l1`, lower is better, as a lightweight perceptual proxy. The paper reports LPIPS, but this environment does not score paper LPIPS unless a future agent adds a fully local LPIPS implementation. `nfe` records the number of neural function evaluations and is a constraint metric: lower is better for comparable fidelity.
+Reconstructions are compared against held-out target images. PSNR, median PSNR, lower-quartile PSNR, and SSIM are higher-is-better image fidelity metrics. The scaled benchmark also reports `normalized_l1`, lower is better, as a lightweight perceptual proxy. The paper reports LPIPS, but this environment does not score paper LPIPS because the packaged evaluator avoids external perceptual-model weights. `nfe` records the number of neural function evaluations and is a constraint metric: lower is better for comparable fidelity.
 
 ## Baselines and Targets
 
-The benchmark scores solver variants with different compute/fidelity tradeoffs: partial sampling, full inversion plus sampling, and partial inversion plus sampling on the small digits sanity case, plus pretrained-DDPM SIM-DMIS on CIFAR-10. The method runner also writes direct Gaussian backprojection images as diagnostics. The paper's reported FFHQ and CIFAR-10 PSNR/SSIM/NFE numbers are stored in `scoring/reference.json`; reproduced scores come only from generated artifacts.
+The benchmark scores every reconstruction artifact found under each experiment directory, using file names only as method labels. Direct Gaussian backprojection artifacts may be present as diagnostic lower bounds. The paper's reported FFHQ and CIFAR-10 PSNR/SSIM/NFE numbers are stored in `scoring/reference.json`; reproduced scores come only from generated artifacts.
 
 ## Evaluation Protocol
 

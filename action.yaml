@@ -1,6 +1,5 @@
-# Re-run the corrected SIM-DMIS pipeline and validate corrected scores.
 action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Regenerate digits and CIFAR scores after fixing CIFAR [0,1] measurement domain and adding paper-aligned PSNR/SSIM/LPIPS metrics."
+notes: "Regenerate full, train, and test scores after final verification fixes for CIFAR [0,1] data range, method-agnostic docs, and scored metric consistency."

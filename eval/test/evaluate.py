@@ -64,9 +64,9 @@ def _per_sample_psnr(pred: torch.Tensor, target: torch.Tensor, data_range: float
     return 20.0 * torch.log10(torch.tensor(data_range, dtype=mse.dtype)) - 10.0 * torch.log10(mse)
 
 
-def _split_metrics(pred: torch.Tensor, target: torch.Tensor) -> dict[str, float]:
-    metrics = evaluate_pair(pred, target)
-    per_sample = _per_sample_psnr(pred, target)
+def _split_metrics(pred: torch.Tensor, target: torch.Tensor, data_range: float) -> dict[str, float]:
+    metrics = evaluate_pair(pred, target, data_range=data_range)
+    per_sample = _per_sample_psnr(pred, target, data_range=data_range)
     metrics["median_psnr"] = float(torch.quantile(per_sample, 0.5).item())
     metrics["p25_psnr"] = float(torch.quantile(per_sample, 0.25).item())
     return metrics
@@ -157,6 +157,7 @@ def _evaluate_output_dir(output_dir: Path, train_scores_path: Path, reference: d
 
     target = torch.load(target_path, map_location="cpu")
     manifest = _load_json(manifest_path)
+    data_range = float(manifest.get("data_range", 2.0))
     prefix = DATASET_PREFIX.get(manifest.get("dataset", ""), "run")
     experiments: dict[str, dict] = {}
 
@@ -186,7 +187,7 @@ def _evaluate_output_dir(output_dir: Path, train_scores_path: Path, reference: d
             pred = torch.load(pred_path, map_location="cpu")
             if int(pred.shape[0]) != int(target.shape[0]):
                 raise ValueError(f"{pred_path} has {pred.shape[0]} samples but targets have {target.shape[0]}")
-            metrics = _split_metrics(pred[indices], target[indices])
+            metrics = _split_metrics(pred[indices], target[indices], data_range=data_range)
             metrics["nfe"] = _method_nfe(manifest, exp_dir, subdir, method_name)
             _check_metric_coverage(exp_name, method_name, metrics, reference)
             exp_scores["results"][method_name] = metrics

@@ -6,7 +6,7 @@ Implemented a scaled SIM-DMIS reproduction for 8x8 digit images. The code includ
 
 Added a closer CIFAR-10 path using the public `google/ddpm-cifar10-32` diffusion prior and the paper's CIFAR appendix measurement setting (`m=500`, 150 total NFEs for SIM-DMIS). Audit fixes removed compute-time downloads, renamed the L1 proxy metric honestly, switched inversion to a DM2M-style multistep update, and removed post-hoc norm matching from CIFAR diffusion outputs.
 
-Continuation audit fixes now align CIFAR measurements with Appendix D's `[0, 1]` pixel domain and extend evaluation with windowed SSIM, median/lower-quartile PSNR, and optional LPIPS when the container has the package installed.
+Continuation audit fixes now align CIFAR measurements with Appendix D's `[0, 1]` pixel domain and extend evaluation with windowed SSIM plus median/lower-quartile PSNR. LPIPS is documented as a paper metric but is not scored in this lightweight gym because the packaged evaluator avoids external perceptual-model weights.
 
 ## Results
 
@@ -40,4 +40,4 @@ A later algorithm audit found that CIFAR measurements were generated from `[-1, 
 
 The paper evaluates FFHQ/ImageNet 256x256 images using pretrained diffusion models. This reproduction uses sklearn digits at 8x8 and trains a compact diffusion prior from scratch to keep the job lightweight. The algorithmic procedure is preserved: SIM backprojection, VP intermediate-time selection, partial inversion, and unconditional sampling.
 
-The evaluator now attempts LPIPS for image sizes supported by the AlexNet LPIPS backbone and keeps `normalized_l1` as an extra lightweight diagnostic. Digits remains an 8x8 scaled sanity benchmark, so LPIPS is intentionally skipped there.
+The paper reports LPIPS, but this gym does not score it. The evaluator keeps `normalized_l1` as an extra lightweight diagnostic; digits remains an 8x8 scaled sanity benchmark where perceptual-network metrics are not meaningful.

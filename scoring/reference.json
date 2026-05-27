@@ -34,11 +34,6 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
-        },
-        "lpips": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -49,24 +44,22 @@
           "type": "proposed",
           "psnr": 17.14,
           "ssim": 0.44,
-          "nfe": 50,
-          "lpips": 0.48
+          "nfe": 50
         },
         "SIM-DMFIS": {
           "type": "proposed",
           "psnr": 8.48,
           "ssim": 0.03,
-          "nfe": 150,
-          "lpips": 0.9
+          "nfe": 150
         },
         "SIM-DMIS": {
           "type": "proposed",
           "psnr": 19.87,
           "ssim": 0.6,
-          "nfe": 150,
-          "lpips": 0.37
+          "nfe": 150
         }
-      }
+      },
+      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
     },
     "digits_cubic": {
       "description": "Scaled 8x8 digits reproduction of the paper's cubic SIM recovery protocol; numeric context is FFHQ Table 2.",
@@ -102,11 +95,6 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
-        },
-        "lpips": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -117,8 +105,7 @@
           "type": "proposed",
           "psnr": 14.44,
           "ssim": 0.51,
-          "nfe": 50,
-          "lpips": 0.47
+          "nfe": 50
         },
         "SIM-DMFIS": {
           "type": "proposed",
@@ -130,10 +117,10 @@
           "type": "proposed",
           "psnr": 17.56,
           "ssim": 0.57,
-          "nfe": 150,
-          "lpips": 0.4
+          "nfe": 150
         }
-      }
+      },
+      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
     },
     "cifar10_one_bit": {
       "description": "CIFAR-10 32x32 1-bit SIM recovery with m=500 measurements, paper Appendix D Table 5.",
@@ -169,11 +156,6 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
-        },
-        "lpips": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -184,31 +166,28 @@
           "type": "baseline",
           "psnr": 8.4,
           "ssim": 0.25,
-          "nfe": 1160,
-          "lpips": 0.55
+          "nfe": 1160
         },
         "DPS-N": {
           "type": "baseline",
           "psnr": 9.43,
           "ssim": 0.04,
-          "nfe": 1000,
-          "lpips": 0.57
+          "nfe": 1000
         },
         "DPS-L": {
           "type": "baseline",
           "psnr": 11.53,
           "ssim": 0.08,
-          "nfe": 1000,
-          "lpips": 0.61
+          "nfe": 1000
         },
         "SIM-DMIS": {
           "type": "proposed",
           "psnr": 16.24,
           "ssim": 0.55,
-          "nfe": 150,
-          "lpips": 0.4
+          "nfe": 150
         }
-      }
+      },
+      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
     },
     "cifar10_cubic": {
       "description": "CIFAR-10 32x32 cubic SIM recovery with m=500 measurements, paper Appendix D Table 6.",
@@ -244,11 +223,6 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
-        },
-        "lpips": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -258,17 +232,16 @@
         "OneShot": {
           "type": "baseline",
           "psnr": 13.68,
-          "ssim": 0.33,
-          "lpips": 0.5
+          "ssim": 0.33
         },
         "SIM-DMIS": {
           "type": "proposed",
           "psnr": 15.8,
           "ssim": 0.45,
-          "nfe": 150,
-          "lpips": 0.43
+          "nfe": 150
         }
-      }
+      },
+      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
     }
   }
 }
