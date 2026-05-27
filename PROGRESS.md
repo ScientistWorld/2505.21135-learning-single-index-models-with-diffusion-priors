@@ -20,11 +20,13 @@ Job `807dc547-de8` ran the audit-fixed digits and CIFAR-10 pipelines. CIFAR-10 1
 
 Job `24cfeb30-37d` reran CIFAR-10 with the cubic-link scaling correction. CIFAR-10 cubic SIM-DMIS improved to PSNR 12.19 and SSIM 0.556 at 150 NFEs. This beats direct backprojection and exceeds the paper's OneShot SSIM reference, but PSNR remains below the paper's OneShot PSNR value of 13.68.
 
-Job `62706018-10e` swept cubic `C_s'` values `8, 10, 12, 14.6667, 16, 18.3333` and selected `C_s'=10` by artifact-scored PSNR. CIFAR-10 cubic SIM-DMIS reached PSNR 16.10, SSIM 0.636, normalized L1 0.125, and 150 NFEs, exceeding both the paper's OneShot baseline (PSNR 13.68, SSIM 0.33) and the paper-reported SIM-DMIS result for Appendix D Table 6 (PSNR 15.80, SSIM 0.45).
+Job `62706018-10e` swept cubic `C_s'` values `8, 10, 12, 14.6667, 16, 18.3333` and selected `C_s'=10` by artifact-scored PSNR. Those results are now superseded because a later audit found that CIFAR measurements had been generated from the wrong pixel domain.
+
+Job `abe8cef3-f67` reran the full reproduction and both train/test score slices under the corrected CIFAR `[0, 1]` protocol. Validation passed. Corrected full-split results show SIM-DMIS beating direct backprojection on every reproduced experiment while preserving the 150-NFE constraint: digits one-bit PSNR 11.96 vs 8.12, digits cubic PSNR 10.62 vs 8.45, CIFAR-10 one-bit PSNR 8.45 vs 4.61, and CIFAR-10 cubic PSNR 10.21 vs 4.60. The corrected CIFAR PSNR scores do not beat the paper's stronger published baselines, so the defensible final milestone is `core_claim`, not `secondary_claims`.
 
 ## Remaining
 
-A fresh compute job is pending under the corrected CIFAR domain and metrics. Until that job completes, the defensible active milestone is `method_runs`; `core_claim` or `secondary_claims` should be reclaimed only if the corrected scores still show SIM-DMIS improving reconstruction quality while preserving the 150-NFE constraint.
+To reach higher milestones, the CIFAR path needs better corrected-domain reconstruction quality, especially PSNR against the paper's one-bit and cubic baseline references. The current gym is usable for improving the recovery method because the evaluator reads artifacts, includes benefit and NFE constraint metrics, and has visible/held-out split scores.
 
 ## Issues
 
@@ -34,7 +36,7 @@ The login-node Python environment does not have `torch`, so `scripts/evaluate.sh
 
 A continuation audit found that CIFAR targets were declared but not present in `scores.json`, and `scripts/run.sh` incorrectly called `scripts/download.sh` on compute nodes. CIFAR-10 data and DDPM weights are now present under `data/downloads/`, and compute scripts assume downloads have already been performed on the login node.
 
-A later algorithm audit found that CIFAR measurements were generated from `[-1, 1]` images while Appendix D specifies `[0, 1]`, and that the evaluator declared PSNR quantiles without computing them. These are fixed in source, but previous numerical scores should be treated as superseded until the next job finishes.
+A later algorithm audit found that CIFAR measurements were generated from `[-1, 1]` images while Appendix D specifies `[0, 1]`, and that the evaluator declared PSNR quantiles without computing them. These are fixed in source and were validated by job `abe8cef3-f67`; earlier CIFAR numerical scores should be treated as superseded.
 
 ## Deviations from Paper
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -32,6 +32,11 @@
 - Updated CIFAR loading, measurement artifacts, and evaluation range to `[0, 1]`; added windowed SSIM and per-image PSNR quantiles while documenting LPIPS as an unscored paper metric for this lightweight gym.
 - Downgraded the active milestone pending a fresh compute job under the corrected protocol.
 
+### [2026-05-27 18:03] - core_claim
+- Job `abe8cef3-f67` reran the full reproduction, visible train split, and held-out test split under the corrected CIFAR `[0, 1]` protocol; `python validate.py --compare` passed.
+- SIM-DMIS improves over direct backprojection on all four reproduced experiments while preserving the 150-NFE constraint: CIFAR-10 one-bit PSNR 8.45 vs 4.61 and CIFAR-10 cubic PSNR 10.21 vs 4.60.
+- The corrected CIFAR PSNR values no longer support the previous `secondary_claims` milestone against the paper's stronger baseline references, so the final verified milestone is `core_claim`.
+
 ## Stop Justification
-- A continuation audit found CIFAR measurement-domain and metric-fidelity issues in the previous `secondary_claims` package.
-- Current code still implements and runs the paper's SIM-DMIS algorithm, but a fresh compute job is required before reclaiming `core_claim` or higher under the corrected evaluator.
+- The corrected package implements and evaluates the paper's SIM-DMIS computation end-to-end and demonstrates reconstruction gains over direct backprojection with the NFE constraint preserved.
+- Higher milestones are not claimed because the corrected CIFAR PSNR scores do not reproduce the paper's secondary baseline-beating CIFAR results.
