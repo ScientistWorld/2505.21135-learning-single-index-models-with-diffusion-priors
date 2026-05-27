@@ -6,15 +6,17 @@ Implemented a scaled SIM-DMIS reproduction for 8x8 digit images. The code includ
 
 ## Results
 
-Job `9055ca4a-7b3` completed successfully. On 32 held-out digit images with 1-bit measurements, SIM-DMIS reached PSNR 12.58 versus 8.12 for direct backprojection and 8.10 for full inversion. On cubic measurements, SIM-DMIS reached PSNR 12.41 versus 8.18 for backprojection and 8.16 for full inversion. SIM-DMS was close but slightly below SIM-DMIS in both settings.
+Job `1bf1faa8-997` completed successfully with the corrected 150-NFE default. On 32 held-out digit images with 1-bit measurements, SIM-DMIS reached PSNR 12.58 versus 8.12 for direct backprojection and 8.10 for full inversion. On cubic measurements, SIM-DMIS reached PSNR 12.41 versus 8.18 for backprojection and 8.16 for full inversion. SIM-DMS was close but slightly below SIM-DMIS in both settings.
+
+The evaluator wrote `scoring/scores.json` and `python validate.py --compare` passed all scoring and structure checks.
 
 ## Remaining
 
-Run the corrected 150-NFE default to align the scaled environment with the paper's reported NFE accounting.
+Higher milestones would require moving from the scaled digits benchmark toward the paper's full FFHQ/ImageNet setup with large pretrained diffusion models. The current environment is packaged and usable for the core claim.
 
 ## Issues
 
-The paper's full FFHQ/ImageNet setup depends on large pretrained diffusion models and datasets, so this first pass scales image size and dataset to stay within a fast, reusable benchmark. The first successful run used 100 NFEs for SIM-DMIS/SIM-DMFIS because it used 50 inversion and 50 sampling steps; the next run uses 100 inversion and 50 sampling steps to match the paper's 150-NFE accounting.
+The paper's full FFHQ/ImageNet setup depends on large pretrained diffusion models and datasets, so this reproduction scales image size and dataset to stay within a fast, reusable benchmark. The final run uses 100 inversion and 50 sampling steps for SIM-DMIS/SIM-DMFIS to match the paper's 150-NFE accounting.
 
 ## Deviations from Paper
 

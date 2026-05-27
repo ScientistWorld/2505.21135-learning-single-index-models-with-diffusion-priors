@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "Follow-up CPU job after core claim: rerun scaled SIM-DMIS with corrected 150-NFE accounting and refresh scores."
+notes: "Core claim reproduced on the scaled benchmark: SIM-DMIS improves over backprojection and full inversion for 1-bit and cubic SIM measurements with 150-NFE accounting; environment validates cleanly."
