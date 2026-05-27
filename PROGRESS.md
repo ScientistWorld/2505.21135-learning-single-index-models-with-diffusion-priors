@@ -6,15 +6,15 @@ Implemented a scaled SIM-DMIS reproduction for 8x8 digit images. The code includ
 
 ## Results
 
-No compute job results yet. The next submitted job trains the small diffusion prior and writes `scoring/scores.json`.
+Job `9055ca4a-7b3` completed successfully. On 32 held-out digit images with 1-bit measurements, SIM-DMIS reached PSNR 12.58 versus 8.12 for direct backprojection and 8.10 for full inversion. On cubic measurements, SIM-DMIS reached PSNR 12.41 versus 8.18 for backprojection and 8.16 for full inversion. SIM-DMS was close but slightly below SIM-DMIS in both settings.
 
 ## Remaining
 
-Run the job, inspect whether SIM-DMIS improves over direct backprojection and variants, and iterate if the scaled benchmark is too easy or the denoiser is undertrained.
+Run the corrected 150-NFE default to align the scaled environment with the paper's reported NFE accounting.
 
 ## Issues
 
-The paper's full FFHQ/ImageNet setup depends on large pretrained diffusion models and datasets, so this first pass scales image size and dataset to stay within a fast, reusable benchmark.
+The paper's full FFHQ/ImageNet setup depends on large pretrained diffusion models and datasets, so this first pass scales image size and dataset to stay within a fast, reusable benchmark. The first successful run used 100 NFEs for SIM-DMIS/SIM-DMFIS because it used 50 inversion and 50 sampling steps; the next run uses 100 inversion and 50 sampling steps to match the paper's 150-NFE accounting.
 
 ## Deviations from Paper
 

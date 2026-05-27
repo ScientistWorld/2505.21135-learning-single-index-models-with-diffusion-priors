@@ -144,14 +144,28 @@ def sim_dms(
 
 
 @torch.no_grad()
-def sim_dmfis(model: nn.Module, backproj: torch.Tensor, schedule: VPSchedule, steps: int, cs_prime: float) -> torch.Tensor:
-    eps = torch.tensor(schedule.eps, device=backproj.device)
+def sim_dmfis(
+    model: nn.Module,
+    backproj: torch.Tensor,
+    schedule: VPSchedule,
+    steps: int,
+    cs_prime: float,
+    sampling_steps: int | None = None,
+) -> torch.Tensor:
+    """Full inversion then sampling variant.
+
+    The paper reports 150 total NFEs for full inversion/sampling variants.
+    In this scaled benchmark the default runner uses 100 inversion steps plus
+    50 sampling steps.
+    """
+
+    sample_steps = sampling_steps if sampling_steps is not None else steps
     times_up = torch.linspace(schedule.eps, schedule.t_max, steps + 1, device=backproj.device)
     x = cs_prime * backproj
     for i in range(steps):
         x = ddim_invert_step(model, x, times_up[i], times_up[i + 1], schedule)
-    times_down = torch.linspace(schedule.t_max, schedule.eps, steps + 1, device=backproj.device)
-    for i in range(steps):
+    times_down = torch.linspace(schedule.t_max, schedule.eps, sample_steps + 1, device=backproj.device)
+    for i in range(sample_steps):
         x = ddim_sample_step(model, x, times_down[i], times_down[i + 1], schedule)
     return x
 

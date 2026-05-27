@@ -38,9 +38,9 @@ def main() -> None:
             pred = torch.load(pred_path, map_location="cpu")
             metrics = evaluate_pair(pred, target)
             if method_name == "SIM-DMS":
-                metrics["nfe"] = float(manifest["steps_per_phase"])
+                metrics["nfe"] = float(manifest["dms_steps"])
             elif method_name in ("SIM-DMIS", "SIM-DMFIS"):
-                metrics["nfe"] = float(2 * manifest["steps_per_phase"])
+                metrics["nfe"] = float(manifest["inversion_steps"] + manifest["sampling_steps"])
             else:
                 metrics["nfe"] = 0.0
             exp_scores["results"][method_name] = metrics

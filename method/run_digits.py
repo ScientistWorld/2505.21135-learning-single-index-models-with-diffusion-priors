@@ -27,7 +27,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--test-count", type=int, default=32)
     parser.add_argument("--measurement-ratio", type=float, default=0.5)
     parser.add_argument("--sigma", type=float, default=0.05)
-    parser.add_argument("--steps", type=int, default=50)
+    parser.add_argument("--steps", type=int, default=50, help="sampling steps for SIM-DMS and final sampling phase")
+    parser.add_argument("--inversion-steps", type=int, default=None, help="partial/full inversion steps; defaults to 2*steps for 150 total NFEs when steps=50")
+    parser.add_argument("--sampling-steps", type=int, default=None, help="sampling steps after inversion; defaults to steps")
     parser.add_argument("--cs", type=float, default=55.0)
     parser.add_argument("--cs-prime", type=float, default=55.0)
     parser.add_argument("--seed", type=int, default=0)
@@ -54,14 +56,16 @@ def reconstruct_all(
     proxy_norm = proxy.norm(dim=1, keepdim=True).clamp_min(1e-8)
     proxy_unit = proxy / proxy_norm
     m = y.shape[1]
+    inversion_steps = args.inversion_steps if args.inversion_steps is not None else 2 * args.steps
+    sampling_steps = args.sampling_steps if args.sampling_steps is not None else args.steps
 
     dmis = sim_dmis(
         model,
         proxy_unit,
         m=m,
         schedule=schedule,
-        inversion_steps=args.steps,
-        sampling_steps=args.steps,
+        inversion_steps=inversion_steps,
+        sampling_steps=sampling_steps,
         cs=args.cs,
         cs_prime=args.cs_prime,
     )
@@ -78,7 +82,8 @@ def reconstruct_all(
         model,
         proxy_unit,
         schedule=schedule,
-        steps=args.steps,
+        steps=inversion_steps,
+        sampling_steps=sampling_steps,
         cs_prime=args.cs_prime,
     )
     return {
@@ -121,7 +126,9 @@ def main() -> None:
         "test_count": args.test_count,
         "measurement_ratio": args.measurement_ratio,
         "sigma": args.sigma,
-        "steps_per_phase": args.steps,
+        "dms_steps": args.steps,
+        "inversion_steps": args.inversion_steps if args.inversion_steps is not None else 2 * args.steps,
+        "sampling_steps": args.sampling_steps if args.sampling_steps is not None else args.steps,
         "cs": args.cs,
         "cs_prime": args.cs_prime,
         "seed": args.seed,
