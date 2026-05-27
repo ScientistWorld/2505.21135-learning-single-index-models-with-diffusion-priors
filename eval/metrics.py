@@ -39,5 +39,5 @@ def evaluate_pair(pred: torch.Tensor, target: torch.Tensor) -> dict[str, float]:
     return {
         "psnr": psnr(pred, target),
         "ssim": ssim(pred, target),
-        "lpips_proxy": normalized_l1(pred, target),
+        "normalized_l1": normalized_l1(pred, target),
     }

@@ -26,8 +26,14 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     out = Path(args.output_dir)
-    target = torch.load(out / "targets.pt", map_location="cpu")
-    manifest = json.loads((out / "manifest.json").read_text())
+    target_path = out / "targets.pt"
+    manifest_path = out / "manifest.json"
+    if not target_path.exists():
+        raise FileNotFoundError(f"missing required evaluation artifact: {target_path}")
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"missing required evaluation artifact: {manifest_path}")
+    target = torch.load(target_path, map_location="cpu")
+    manifest = json.loads(manifest_path.read_text())
     path = Path(args.scores)
     if args.append and path.exists():
         scores: dict[str, dict] = json.loads(path.read_text())
@@ -52,6 +58,8 @@ def main() -> None:
             else:
                 metrics["nfe"] = 0.0
             exp_scores["results"][method_name] = metrics
+        if not exp_scores["results"]:
+            raise FileNotFoundError(f"no prediction artifacts found under {out / subdir}")
         scores["experiments"][exp_name] = exp_scores
 
     path.parent.mkdir(parents=True, exist_ok=True)

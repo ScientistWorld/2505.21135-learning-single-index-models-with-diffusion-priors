@@ -12,7 +12,6 @@ from data.cifar10_sim import (
     load_test_images,
     make_measurements,
     save_image_grid,
-    unflatten_from_unit,
 )
 from method.diffusers_sim import DiffusersPrior, sim_dmis_diffusers
 
@@ -45,7 +44,9 @@ def _run_measurement(
     outputs: dict[str, list[torch.Tensor] | int] = {"m": args.m, "backprojection": [], "SIM-DMIS": []}
     for start in range(0, x.shape[0], args.batch_size):
         xb = x[start : start + args.batch_size].to(device)
-        norms = xb.reshape(xb.shape[0], -1).norm(dim=1)
+        # The SIM model identifies only the signal direction; measurements use
+        # the unit-sphere representation from the paper's theory. The diffusion
+        # output itself is not post-hoc renormalized.
         x_unit = flatten_unit(xb)
         a, y = make_measurements(
             x_unit,
@@ -58,8 +59,8 @@ def _run_measurement(
         proxy_unit = proxy / proxy.norm(dim=1, keepdim=True).clamp_min(1e-8)
         dmis = sim_dmis_diffusers(prior, proxy, args.m, args.inversion_steps, args.sampling_steps, args.cs, args.cs_prime)
         cast_outputs = outputs  # helps static readers; all non-m entries are lists.
-        cast_outputs["backprojection"].append(unflatten_from_unit(proxy_unit, norms).cpu())  # type: ignore[index, union-attr]
-        cast_outputs["SIM-DMIS"].append(unflatten_from_unit(dmis / dmis.norm(dim=1, keepdim=True).clamp_min(1e-8), norms).cpu())  # type: ignore[index, union-attr]
+        cast_outputs["backprojection"].append(proxy_unit.reshape(-1, 3, 32, 32).clamp(-1.0, 1.0).cpu())  # type: ignore[index, union-attr]
+        cast_outputs["SIM-DMIS"].append(dmis.reshape(-1, 3, 32, 32).clamp(-1.0, 1.0).cpu())  # type: ignore[index, union-attr]
     return {k: (v if isinstance(v, int) else torch.cat(v, dim=0)) for k, v in outputs.items()}
 
 

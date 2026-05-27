@@ -49,6 +49,9 @@ class VPSchedule:
             lo = torch.where(ratio <= target, mid, lo)
         return (lo + hi) / 2
 
+    def lambda_t(self, t: torch.Tensor) -> torch.Tensor:
+        return torch.log(self.alpha(t) / self.sigma(t).clamp_min(1e-12))
+
 
 class TimeEmbedding(nn.Module):
     def __init__(self, dim: int):
@@ -125,6 +128,35 @@ def ddim_invert_step(model: nn.Module, x_t: torch.Tensor, t: torch.Tensor, s: to
 
 
 @torch.no_grad()
+def dm2m_invert_sequence(model: nn.Module, x: torch.Tensor, times: torch.Tensor, schedule: VPSchedule) -> torch.Tensor:
+    """Second-order multistep inversion along an increasing time grid.
+
+    This applies the DM2M update from the paper's Eq. 12 to the reverse
+    integration direction used for diffusion inversion. The first step falls
+    back to the first-order update because no previous model evaluation exists.
+    """
+
+    prev_x0 = None
+    prev_h = None
+    for i in range(len(times) - 1):
+        s = times[i]
+        t = times[i + 1]
+        x0 = model(x, s.expand(x.shape[0]))
+        if prev_x0 is None or prev_h is None:
+            x = ddim_invert_step(model, x, s, t, schedule)
+        else:
+            alpha_s, sigma_s = schedule.alpha_sigma(s.expand(x.shape[0]), x)
+            alpha_t, sigma_t = schedule.alpha_sigma(t.expand(x.shape[0]), x)
+            h = schedule.lambda_t(t) - schedule.lambda_t(s)
+            r = prev_h / h
+            denoised = (1.0 + 1.0 / (2.0 * r)) * x0 - (1.0 / (2.0 * r)) * prev_x0
+            x = (sigma_t / sigma_s) * x - alpha_t * (torch.exp(-h) - 1.0) * denoised
+        prev_x0 = x0
+        prev_h = schedule.lambda_t(t) - schedule.lambda_t(s)
+    return x
+
+
+@torch.no_grad()
 def sim_dms(
     model: nn.Module,
     backproj: torch.Tensor,
@@ -162,8 +194,7 @@ def sim_dmfis(
     sample_steps = sampling_steps if sampling_steps is not None else steps
     times_up = torch.linspace(schedule.eps, schedule.t_max, steps + 1, device=backproj.device)
     x = cs_prime * backproj
-    for i in range(steps):
-        x = ddim_invert_step(model, x, times_up[i], times_up[i + 1], schedule)
+    x = dm2m_invert_sequence(model, x, times_up, schedule)
     times_down = torch.linspace(schedule.t_max, schedule.eps, sample_steps + 1, device=backproj.device)
     for i in range(sample_steps):
         x = ddim_sample_step(model, x, times_down[i], times_down[i + 1], schedule)
@@ -185,8 +216,7 @@ def sim_dmis(
     alpha_star = schedule.alpha(t_star).to(backproj.device, backproj.dtype)
     x = alpha_star * cs_prime * backproj
     times_up = torch.linspace(float(t_star), schedule.t_max, inversion_steps + 1, device=backproj.device)
-    for i in range(inversion_steps):
-        x = ddim_invert_step(model, x, times_up[i], times_up[i + 1], schedule)
+    x = dm2m_invert_sequence(model, x, times_up, schedule)
     times_down = torch.linspace(schedule.t_max, schedule.eps, sampling_steps + 1, device=backproj.device)
     for i in range(sampling_steps):
         x = ddim_sample_step(model, x, times_down[i], times_down[i + 1], schedule)

@@ -13,4 +13,4 @@ The paper studies recovery from measurements of the form `y=f(Ax*)`, where `f` m
 
 - FFHQ 1-bit recovery: SIM-DMIS reports 19.87 PSNR with 150 NFEs.
 - FFHQ cubic recovery: SIM-DMIS reports 17.56 PSNR with 150 NFEs.
-- The scaled reproduction keeps the same computational protocol on bundled 8x8 digit images.
+- The scaled reproduction keeps the same computational protocol on bundled 8x8 digit images and adds a CIFAR-10 pretrained-DDPM setting matching the paper's appendix scale.

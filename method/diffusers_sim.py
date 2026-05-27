@@ -39,6 +39,10 @@ class DiffusersPrior:
             sigma = sigma.unsqueeze(-1)
         return alpha, sigma
 
+    def lambda_t(self, timestep: int, like: torch.Tensor) -> torch.Tensor:
+        alpha, sigma = self.alpha_sigma(timestep, like)
+        return torch.log(alpha.flatten()[0] / sigma.flatten()[0].clamp_min(1e-12))
+
     def timestep_for_noise_ratio(self, cs: float, m: int) -> int:
         target = cs / math.sqrt(m)
         alpha = torch.sqrt(self.alpha_bar.clamp_min(1e-12))
@@ -51,7 +55,7 @@ class DiffusersPrior:
         t = torch.full((x_t.shape[0],), timestep, device=x_t.device, dtype=torch.long)
         eps = self.model(x_t, t).sample
         alpha, sigma = self.alpha_sigma(timestep, x_t)
-        return ((x_t - sigma * eps) / alpha).clamp(-1.0, 1.0)
+        return (x_t - sigma * eps) / alpha
 
 
 def _flat_to_image(x: torch.Tensor) -> torch.Tensor:
@@ -76,6 +80,28 @@ def ddim_invert_step(prior: DiffusersPrior, x_t: torch.Tensor, t: int, s: int) -
     alpha_t, sigma_t = prior.alpha_sigma(t, x_t)
     alpha_s, sigma_s = prior.alpha_sigma(s, x_t)
     return (sigma_s / sigma_t) * x_t + sigma_s * (alpha_s / sigma_s - alpha_t / sigma_t) * x0
+
+
+@torch.no_grad()
+def dm2m_invert_sequence(prior: DiffusersPrior, x: torch.Tensor, times: list[int]) -> torch.Tensor:
+    prev_x0 = None
+    prev_h = None
+    for s, t in zip(times[:-1], times[1:]):
+        if s == t:
+            continue
+        x0 = prior.predict_x0(x, s)
+        if prev_x0 is None or prev_h is None:
+            x = ddim_invert_step(prior, x, s, t)
+        else:
+            alpha_s, sigma_s = prior.alpha_sigma(s, x)
+            alpha_t, sigma_t = prior.alpha_sigma(t, x)
+            h = prior.lambda_t(t, x) - prior.lambda_t(s, x)
+            r = prev_h / h
+            denoised = (1.0 + 1.0 / (2.0 * r)) * x0 - (1.0 / (2.0 * r)) * prev_x0
+            x = (sigma_t / sigma_s) * x - alpha_t * (torch.exp(-h) - 1.0) * denoised
+        prev_x0 = x0
+        prev_h = prior.lambda_t(t, x) - prior.lambda_t(s, x)
+    return x
 
 
 def _linspace_int(start: int, end: int, steps: int) -> list[int]:
@@ -118,10 +144,7 @@ def sim_dmis_diffusers(
     t_star = prior.timestep_for_noise_ratio(cs, m)
     alpha_star, _ = prior.alpha_sigma(t_star, backproj)
     x = _flat_to_image(alpha_star.flatten()[0] * cs_prime * backproj)
-    for t, s in zip(_linspace_int(t_star, 999, inversion_steps)[:-1], _linspace_int(t_star, 999, inversion_steps)[1:]):
-        if s == t:
-            continue
-        x = ddim_invert_step(prior, x, t, s)
+    x = dm2m_invert_sequence(prior, x, _linspace_int(t_star, 999, inversion_steps))
     for s, t in zip(_linspace_int(999, 0, sampling_steps)[:-1], _linspace_int(999, 0, sampling_steps)[1:]):
         if s == t:
             continue
@@ -138,10 +161,7 @@ def sim_dmfis_diffusers(
     cs_prime: float,
 ) -> torch.Tensor:
     x = _flat_to_image(cs_prime * backproj)
-    for t, s in zip(_linspace_int(0, 999, inversion_steps)[:-1], _linspace_int(0, 999, inversion_steps)[1:]):
-        if s == t:
-            continue
-        x = ddim_invert_step(prior, x, t, s)
+    x = dm2m_invert_sequence(prior, x, _linspace_int(0, 999, inversion_steps))
     for s, t in zip(_linspace_int(999, 0, sampling_steps)[:-1], _linspace_int(999, 0, sampling_steps)[1:]):
         if s == t:
             continue
