@@ -16,9 +16,11 @@ Job `403ceeef-b15` reran `scripts/evaluate.sh outputs/digits` inside the compute
 
 Job `807dc547-de8` ran the audit-fixed digits and CIFAR-10 pipelines. CIFAR-10 1-bit SIM-DMIS reached PSNR 14.72 and SSIM 0.627 at 150 NFEs, above direct backprojection (PSNR 11.11, SSIM 0.017) and above the paper-reported QCS-SGM/DPS baselines for PSNR/SSIM at `m=500`. CIFAR-10 cubic SIM-DMIS reached only PSNR 7.26, below backprojection PSNR 11.11, so cubic scaling needs another iteration.
 
+Job `24cfeb30-37d` reran CIFAR-10 with the cubic-link scaling correction. CIFAR-10 cubic SIM-DMIS improved to PSNR 12.19 and SSIM 0.556 at 150 NFEs. This beats direct backprojection and exceeds the paper's OneShot SSIM reference, but PSNR remains below the paper's OneShot PSNR value of 13.68.
+
 ## Remaining
 
-The next submitted job will rerun only the CIFAR-10 pretrained-DDPM pipeline with a lower cubic `C_s'` derived from the cubic link's scalar factor. Higher milestones beyond that would require making the CIFAR cubic setting support the claim, adding the reported CIFAR `m=1000` setting, or moving toward the paper's full FFHQ/ImageNet setup with larger pretrained diffusion models.
+The next submitted job will sweep cubic `C_s'` values on the CIFAR-10 pretrained-DDPM pipeline and select the best artifact-derived PSNR through evaluation code. Higher milestones beyond that would require making the CIFAR cubic setting support the claim on PSNR as well as SSIM, adding the reported CIFAR `m=1000` setting, or moving toward the paper's full FFHQ/ImageNet setup with larger pretrained diffusion models.
 
 ## Issues
 

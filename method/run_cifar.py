@@ -32,6 +32,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cs-prime", type=float, default=55.0)
     parser.add_argument("--one-bit-cs-prime", type=float, default=None)
     parser.add_argument("--cubic-cs-prime", type=float, default=18.3333333333)
+    parser.add_argument("--measurements", nargs="+", choices=("one_bit", "cubic"), default=["one_bit", "cubic"])
     parser.add_argument("--seed", type=int, default=0)
     return parser.parse_args()
 
@@ -96,7 +97,7 @@ def main() -> None:
         "seed": args.seed,
         "experiments": {},
     }
-    for measurement in ("one_bit", "cubic"):
+    for measurement in args.measurements:
         rec = _run_measurement(prior, x, measurement, args, device)
         exp_dir = out / measurement
         exp_dir.mkdir(exist_ok=True)

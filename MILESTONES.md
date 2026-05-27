@@ -17,5 +17,10 @@
 - CIFAR-10 1-bit SIM-DMIS reached PSNR 14.72 and SSIM 0.627 with 150 NFEs, outperforming direct backprojection and the paper-reported baseline PSNR/SSIM values for QCS-SGM, DPS-N, and DPS-L at the same measurement count.
 - CIFAR-10 cubic SIM-DMIS underperformed backprojection, so the next job tunes only the cubic scaling parameter while preserving the SIM-DMIS algorithm.
 
+### [2026-05-27 17:22] - core_claim_plus
+- Job `24cfeb30-37d` completed successfully and improved CIFAR-10 cubic SIM-DMIS from PSNR 7.26 to 12.19 and SSIM 0.556 using the cubic-link scaling correction.
+- The cubic setting now beats direct backprojection and the paper's OneShot SSIM reference, but remains below the OneShot PSNR reference.
+- Added a compute-side sweep over cubic `C_s'` values with evaluator-side selection from artifact scores, so the next job can improve cubic calibration without changing the SIM-DMIS algorithm.
+
 ## Stop Justification
-- Not stopping; submitting another job to improve the failed CIFAR-10 cubic setting.
+- Not stopping; submitting a targeted sweep to improve the remaining CIFAR-10 cubic PSNR gap.

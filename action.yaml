@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Tune CIFAR-10 cubic SIM-DMIS with measurement-specific Cs' scaling, append scores, and validate."
+notes: "Sweep CIFAR-10 cubic SIM-DMIS C_s' values, select the best artifact-scored PSNR, and validate scores."

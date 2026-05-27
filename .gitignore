@@ -70,6 +70,8 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+scoring/*_cs_*.json
+scoring/*_sweep.json
 .venv/
 venv/
 env/
