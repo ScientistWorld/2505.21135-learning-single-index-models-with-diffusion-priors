@@ -28,4 +28,4 @@
 - The environment now reproduces the central 1-bit SIM-DMIS claim and the secondary cubic-link claim on the CIFAR appendix setting, with the NFE constraint preserved.
 
 ## Stop Justification
-- Stopping at `secondary_claims`. The remaining higher milestones would require substantially broader coverage of the paper's FFHQ/ImageNet tables with larger pretrained diffusion priors and datasets; the packaged environment now has working method, evaluation, baselines, constraints, and reproduced 1-bit and cubic CIFAR appendix claims.
+- Completed at milestone `secondary_claims`.
