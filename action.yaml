@@ -2,4 +2,4 @@
 action: done
 gpus: 0
 test: false
-notes: "Deterministic 50/50 artifact split; 48 train metric values and 48 test metric values across 4 experiments. Train/test are non-identical and comparable; CIFAR slices are small at 4 images each but all metrics are populated and selected CIFAR cubic artifact is scored."
+notes: "Deterministic 50/50 artifact split; 72 train metric values and 72 test metric values across 4 experiments. Train/test are non-identical and comparable; CIFAR slices are small at 4 images each but all metrics are populated and selected CIFAR cubic artifact is scored."
