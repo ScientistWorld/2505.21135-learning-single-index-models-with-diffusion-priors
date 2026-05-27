@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Run a CIFAR-only SIM-DMIS Cs/Cs' sweep under the corrected [0,1] protocol, selecting artifact-scored SSIM-best one-bit and cubic settings while preserving the 150-NFE constraint."
+notes: "Final verification accepted the workspace at core_claim: validation passes, downloads are portable, scoring is artifact-based, and limitations are documented."
