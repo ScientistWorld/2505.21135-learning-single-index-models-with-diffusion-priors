@@ -18,6 +18,7 @@
 - Fixed the method wrapper so non-default `--output-dir` runs are evaluated correctly.
 - Removed unreported backprojection placeholder rows from `scoring/reference.json`; the scored reference rows now correspond to paper-reported SIM-DMS, SIM-DMFIS, and SIM-DMIS values.
 - The core claim is supported on two nonlinear link settings, noisy 1-bit and cubic measurements.
+- Container CPU validation job `403ceeef-b15` reran evaluation and passed `python validate.py --compare`.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`. The core algorithm and two nonlinear measurement settings are packaged as a reusable scaled benchmark; full FFHQ/ImageNet reproduction remains out of scope for this lightweight environment.
