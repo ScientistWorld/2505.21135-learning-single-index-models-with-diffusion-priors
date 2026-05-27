@@ -1,6 +1,5 @@
-# This iteration submits the scoring job.
-# Once action is set to submit, STOP immediately after committing.
-action: submit
+# Train/test scoring is complete.
+action: done
 gpus: 0
 test: false
-notes: "Re-run CPU-only train/test evaluators, including selected CIFAR cubic cs_prime=10 artifact after the combined CIFAR output."
+notes: "Deterministic 50/50 artifact split; 48 train metric values and 48 test metric values across 4 experiments. Train/test are non-identical and comparable; CIFAR slices are small at 4 images each but all metrics are populated and selected CIFAR cubic artifact is scored."
