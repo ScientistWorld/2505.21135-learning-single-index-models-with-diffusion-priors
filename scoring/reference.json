@@ -33,7 +33,12 @@
         "normalized_l1": {
           "higher_is_better": false,
           "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
+          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -44,19 +49,22 @@
           "type": "proposed",
           "psnr": 17.14,
           "ssim": 0.44,
-          "nfe": 50
+          "nfe": 50,
+          "lpips": 0.48
         },
         "SIM-DMFIS": {
           "type": "proposed",
           "psnr": 8.48,
           "ssim": 0.03,
-          "nfe": 150
+          "nfe": 150,
+          "lpips": 0.9
         },
         "SIM-DMIS": {
           "type": "proposed",
           "psnr": 19.87,
           "ssim": 0.6,
-          "nfe": 150
+          "nfe": 150,
+          "lpips": 0.37
         }
       }
     },
@@ -93,7 +101,12 @@
         "normalized_l1": {
           "higher_is_better": false,
           "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
+          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -104,7 +117,8 @@
           "type": "proposed",
           "psnr": 14.44,
           "ssim": 0.51,
-          "nfe": 50
+          "nfe": 50,
+          "lpips": 0.47
         },
         "SIM-DMFIS": {
           "type": "proposed",
@@ -116,7 +130,8 @@
           "type": "proposed",
           "psnr": 17.56,
           "ssim": 0.57,
-          "nfe": 150
+          "nfe": 150,
+          "lpips": 0.4
         }
       }
     },
@@ -153,7 +168,12 @@
         "normalized_l1": {
           "higher_is_better": false,
           "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
+          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -164,25 +184,29 @@
           "type": "baseline",
           "psnr": 8.4,
           "ssim": 0.25,
-          "nfe": 1160
+          "nfe": 1160,
+          "lpips": 0.55
         },
         "DPS-N": {
           "type": "baseline",
           "psnr": 9.43,
           "ssim": 0.04,
-          "nfe": 1000
+          "nfe": 1000,
+          "lpips": 0.57
         },
         "DPS-L": {
           "type": "baseline",
           "psnr": 11.53,
           "ssim": 0.08,
-          "nfe": 1000
+          "nfe": 1000,
+          "lpips": 0.61
         },
         "SIM-DMIS": {
           "type": "proposed",
           "psnr": 16.24,
           "ssim": 0.55,
-          "nfe": 150
+          "nfe": 150,
+          "lpips": 0.4
         }
       }
     },
@@ -219,7 +243,12 @@
         "normalized_l1": {
           "higher_is_better": false,
           "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
+          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Learned perceptual image patch similarity reported by the paper."
         }
       },
       "results": {
@@ -229,13 +258,15 @@
         "OneShot": {
           "type": "baseline",
           "psnr": 13.68,
-          "ssim": 0.33
+          "ssim": 0.33,
+          "lpips": 0.5
         },
         "SIM-DMIS": {
           "type": "proposed",
           "psnr": 15.8,
           "ssim": 0.45,
-          "nfe": 150
+          "nfe": 150,
+          "lpips": 0.43
         }
       }
     }

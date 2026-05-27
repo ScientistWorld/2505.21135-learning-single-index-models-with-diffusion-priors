@@ -65,9 +65,10 @@ def _run_measurement(
         else:
             cs_prime = args.one_bit_cs_prime if args.one_bit_cs_prime is not None else args.cs_prime
         dmis = sim_dmis_diffusers(prior, proxy, args.m, args.inversion_steps, args.sampling_steps, args.cs, cs_prime)
+        dmis_eval = ((dmis.reshape(-1, 3, 32, 32) + 1.0) / 2.0).clamp(0.0, 1.0)
         cast_outputs = outputs  # helps static readers; all non-m entries are lists.
-        cast_outputs["backprojection"].append(proxy_unit.reshape(-1, 3, 32, 32).clamp(-1.0, 1.0).cpu())  # type: ignore[index, union-attr]
-        cast_outputs["SIM-DMIS"].append(dmis.reshape(-1, 3, 32, 32).clamp(-1.0, 1.0).cpu())  # type: ignore[index, union-attr]
+        cast_outputs["backprojection"].append(proxy_unit.reshape(-1, 3, 32, 32).clamp(0.0, 1.0).cpu())  # type: ignore[index, union-attr]
+        cast_outputs["SIM-DMIS"].append(dmis_eval.cpu())  # type: ignore[index, union-attr]
     return {k: (v if isinstance(v, int) else torch.cat(v, dim=0)) for k, v in outputs.items()}
 
 
@@ -84,6 +85,8 @@ def main() -> None:
     save_image_grid(out / "targets.png", x.cpu())
     manifest = {
         "dataset": "cifar10_32x32_pretrained_ddpm",
+        "data_range": 1.0,
+        "measurement_domain": "[0, 1]",
         "test_count": args.test_count,
         "m": args.m,
         "sigma": args.sigma,

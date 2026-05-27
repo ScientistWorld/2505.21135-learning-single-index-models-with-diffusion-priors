@@ -6,6 +6,8 @@ Implemented a scaled SIM-DMIS reproduction for 8x8 digit images. The code includ
 
 Added a closer CIFAR-10 path using the public `google/ddpm-cifar10-32` diffusion prior and the paper's CIFAR appendix measurement setting (`m=500`, 150 total NFEs for SIM-DMIS). Audit fixes removed compute-time downloads, renamed the L1 proxy metric honestly, switched inversion to a DM2M-style multistep update, and removed post-hoc norm matching from CIFAR diffusion outputs.
 
+Continuation audit fixes now align CIFAR measurements with Appendix D's `[0, 1]` pixel domain and extend evaluation with windowed SSIM, median/lower-quartile PSNR, and optional LPIPS when the container has the package installed.
+
 ## Results
 
 Job `1bf1faa8-997` completed successfully with the corrected 150-NFE default. On 32 held-out digit images with 1-bit measurements, SIM-DMIS reached PSNR 12.58 versus 8.12 for direct backprojection and 8.10 for full inversion. On cubic measurements, SIM-DMIS reached PSNR 12.41 versus 8.18 for backprojection and 8.16 for full inversion. SIM-DMS was close but slightly below SIM-DMIS in both settings.
@@ -22,7 +24,7 @@ Job `62706018-10e` swept cubic `C_s'` values `8, 10, 12, 14.6667, 16, 18.3333` a
 
 ## Remaining
 
-The packaged environment now supports the central 1-bit claim and the secondary cubic-link claim on the CIFAR appendix setting. Higher milestones would require adding broader coverage of the paper's FFHQ/ImageNet tables with larger pretrained diffusion models and datasets, or adding more CIFAR measurement-count settings such as `m=1000`.
+A fresh compute job is pending under the corrected CIFAR domain and metrics. Until that job completes, the defensible active milestone is `method_runs`; `core_claim` or `secondary_claims` should be reclaimed only if the corrected scores still show SIM-DMIS improving reconstruction quality while preserving the 150-NFE constraint.
 
 ## Issues
 
@@ -32,8 +34,10 @@ The login-node Python environment does not have `torch`, so `scripts/evaluate.sh
 
 A continuation audit found that CIFAR targets were declared but not present in `scores.json`, and `scripts/run.sh` incorrectly called `scripts/download.sh` on compute nodes. CIFAR-10 data and DDPM weights are now present under `data/downloads/`, and compute scripts assume downloads have already been performed on the login node.
 
+A later algorithm audit found that CIFAR measurements were generated from `[-1, 1]` images while Appendix D specifies `[0, 1]`, and that the evaluator declared PSNR quantiles without computing them. These are fixed in source, but previous numerical scores should be treated as superseded until the next job finishes.
+
 ## Deviations from Paper
 
 The paper evaluates FFHQ/ImageNet 256x256 images using pretrained diffusion models. This reproduction uses sklearn digits at 8x8 and trains a compact diffusion prior from scratch to keep the job lightweight. The algorithmic procedure is preserved: SIM backprojection, VP intermediate-time selection, partial inversion, and unconditional sampling.
 
-The paper reports LPIPS. This environment reports `normalized_l1` as a lightweight proxy but does not compare it to paper LPIPS values; the comparable reproduced metrics are PSNR, SSIM, and NFE.
+The evaluator now attempts LPIPS for image sizes supported by the AlexNet LPIPS backbone and keeps `normalized_l1` as an extra lightweight diagnostic. Digits remains an 8x8 scaled sanity benchmark, so LPIPS is intentionally skipped there.

@@ -34,6 +34,7 @@ def main() -> None:
         raise FileNotFoundError(f"missing required evaluation artifact: {manifest_path}")
     target = torch.load(target_path, map_location="cpu")
     manifest = json.loads(manifest_path.read_text())
+    data_range = float(manifest.get("data_range", 2.0))
     path = Path(args.scores)
     if args.append and path.exists():
         scores: dict[str, dict] = json.loads(path.read_text())
@@ -50,7 +51,7 @@ def main() -> None:
             if not pred_path.exists():
                 continue
             pred = torch.load(pred_path, map_location="cpu")
-            metrics = evaluate_pair(pred, target)
+            metrics = evaluate_pair(pred, target, data_range=data_range)
             if method_name == "SIM-DMS":
                 metrics["nfe"] = float(manifest["dms_steps"])
             elif method_name in ("SIM-DMIS", "SIM-DMFIS"):

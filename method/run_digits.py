@@ -123,6 +123,7 @@ def main() -> None:
 
     manifest = {
         "dataset": "sklearn_digits_8x8_scaled_to_minus1_1",
+        "data_range": 2.0,
         "test_count": args.test_count,
         "measurement_ratio": args.measurement_ratio,
         "sigma": args.sigma,

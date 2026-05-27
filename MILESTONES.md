@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -27,5 +27,11 @@
 - CIFAR-10 cubic SIM-DMIS reached PSNR 16.10, SSIM 0.636, normalized L1 0.125, and 150 NFEs; this exceeds the paper-reported OneShot baseline and the paper-reported SIM-DMIS PSNR/SSIM for Appendix D Table 6 at `m=500`.
 - The environment now reproduces the central 1-bit SIM-DMIS claim and the secondary cubic-link claim on the CIFAR appendix setting, with the NFE constraint preserved.
 
+### [2026-05-27 18:10] - method_runs
+- A continuation audit identified that the previous CIFAR run generated measurements from `[-1, 1]` images, while Appendix D states CIFAR pixels are normalized to `[0, 1]`.
+- Updated CIFAR loading, measurement artifacts, and evaluation range to `[0, 1]`; added windowed SSIM, per-image PSNR quantiles, and optional LPIPS evaluation.
+- Downgraded the active milestone pending a fresh compute job under the corrected protocol.
+
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- A continuation audit found CIFAR measurement-domain and metric-fidelity issues in the previous `secondary_claims` package.
+- Current code still implements and runs the paper's SIM-DMIS algorithm, but a fresh compute job is required before reclaiming `core_claim` or higher under the corrected evaluator.

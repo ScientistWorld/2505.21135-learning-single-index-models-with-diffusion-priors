@@ -21,7 +21,7 @@ def _load_batch(path: Path) -> torch.Tensor:
     with path.open("rb") as f:
         obj = pickle.load(f, encoding="latin1")
     arr = obj["data"].astype("float32").reshape(-1, 3, 32, 32) / 255.0
-    return torch.from_numpy(arr * 2.0 - 1.0)
+    return torch.from_numpy(arr)
 
 
 def load_test_images(root: str | Path = "data/downloads/cifar-10", count: int = 16, seed: int = 0) -> torch.Tensor:
@@ -39,7 +39,7 @@ def flatten_unit(x: torch.Tensor) -> torch.Tensor:
 
 def unflatten_from_unit(x_unit: torch.Tensor, target_norm: torch.Tensor) -> torch.Tensor:
     flat = x_unit * target_norm.reshape(-1, 1)
-    return flat.reshape(-1, *IMAGE_SHAPE).clamp(-1.0, 1.0)
+    return flat.reshape(-1, *IMAGE_SHAPE).clamp(0.0, 1.0)
 
 
 def make_measurements(
@@ -71,8 +71,8 @@ def backproject(a: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
 def save_image_grid(path: str | Path, images: torch.Tensor, max_images: int = 16) -> None:
     from PIL import Image
 
-    imgs = images[:max_images].detach().cpu().clamp(-1, 1)
-    imgs = ((imgs + 1) * 127.5).to(torch.uint8).permute(0, 2, 3, 1).numpy()
+    imgs = images[:max_images].detach().cpu().clamp(0, 1)
+    imgs = (imgs * 255.0).to(torch.uint8).permute(0, 2, 3, 1).numpy()
     cols = int(np.ceil(np.sqrt(len(imgs))))
     rows = int(np.ceil(len(imgs) / cols))
     canvas = np.zeros((rows * 32, cols * 32, 3), dtype=np.uint8)

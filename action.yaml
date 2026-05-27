@@ -1,6 +1,6 @@
-# Re-run the actual method pipeline and validate core reproduction scores.
-action: done
+# Re-run the corrected SIM-DMIS pipeline and validate corrected scores.
+action: submit
 gpus: 1
-test: false
-milestone: secondary_claims
-notes: "Audited download paths and made scripts/download.sh clone-relative; public CIFAR and DDPM endpoints resolve."
+test: true
+milestone: method_runs
+notes: "Regenerate digits and CIFAR scores after fixing CIFAR [0,1] measurement domain and adding paper-aligned PSNR/SSIM/LPIPS metrics."
