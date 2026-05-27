@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: added lower-tail PSNR metrics, metric schema coverage checks, and explicit train/test slice metadata. Notes: Python evaluators not run in this design-only pass; runner should verify torch.quantile availability and scorer acceptance of metadata."

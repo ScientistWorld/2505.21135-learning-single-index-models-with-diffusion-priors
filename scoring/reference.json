@@ -7,19 +7,33 @@
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean reconstruction fidelity on the selected split slice."
+        },
+        "median_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
+        },
+        "p25_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Structural similarity of reconstructions on the selected split slice."
         },
         "nfe": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
         },
         "normalized_l1": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
         }
       },
       "results": {
@@ -53,19 +67,33 @@
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean reconstruction fidelity on the selected split slice."
+        },
+        "median_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
+        },
+        "p25_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Structural similarity of reconstructions on the selected split slice."
         },
         "nfe": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
         },
         "normalized_l1": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
         }
       },
       "results": {
@@ -99,19 +127,33 @@
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean reconstruction fidelity on the selected split slice."
+        },
+        "median_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
+        },
+        "p25_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Structural similarity of reconstructions on the selected split slice."
         },
         "nfe": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
         },
         "normalized_l1": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
         }
       },
       "results": {
@@ -151,19 +193,33 @@
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean reconstruction fidelity on the selected split slice."
+        },
+        "median_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
+        },
+        "p25_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Structural similarity of reconstructions on the selected split slice."
         },
         "nfe": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
         },
         "normalized_l1": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Mean absolute reconstruction error normalized by the [-1, 1] data range."
         }
       },
       "results": {

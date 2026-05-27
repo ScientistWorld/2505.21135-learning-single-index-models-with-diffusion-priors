@@ -17,12 +17,15 @@ DATASET_PREFIX = {
 }
 
 SPLIT_VERSION = "anti_shortcut_sample_split_v1"
+SLICE_NAME = "train"
+REQUIRED_METRIC_FIELDS = {"higher_is_better", "coefficient", "description"}
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="outputs/digits")
     parser.add_argument("--scores", default="scoring/scores_train.json")
+    parser.add_argument("--reference", default="scoring/reference.json")
     parser.add_argument("--append", action="store_true", help="merge this output directory into an existing train scores file")
     return parser.parse_args()
 
@@ -53,6 +56,40 @@ def _train_indices(num_samples: int, manifest: dict, subdir: str) -> torch.Tenso
 
 def _prediction_files(exp_dir: Path) -> Iterable[Path]:
     return sorted(path for path in exp_dir.glob("*.pt") if path.is_file())
+
+
+def _per_sample_psnr(pred: torch.Tensor, target: torch.Tensor, data_range: float = 2.0) -> torch.Tensor:
+    mse = (pred - target).flatten(1).pow(2).mean(dim=1).clamp_min(1e-12)
+    return 20.0 * torch.log10(torch.tensor(data_range, dtype=mse.dtype)) - 10.0 * torch.log10(mse)
+
+
+def _split_metrics(pred: torch.Tensor, target: torch.Tensor) -> dict[str, float]:
+    metrics = evaluate_pair(pred, target)
+    per_sample = _per_sample_psnr(pred, target)
+    metrics["median_psnr"] = float(torch.quantile(per_sample, 0.5).item())
+    metrics["p25_psnr"] = float(torch.quantile(per_sample, 0.25).item())
+    return metrics
+
+
+def _reference_metrics(reference: dict, exp_name: str) -> set[str]:
+    exp_ref = reference.get("experiments", {}).get(exp_name)
+    if exp_ref is None:
+        raise KeyError(f"{exp_name} is missing from scoring/reference.json")
+    metrics = exp_ref.get("metrics", {})
+    malformed = {
+        name: sorted(REQUIRED_METRIC_FIELDS - set(spec))
+        for name, spec in metrics.items()
+        if isinstance(spec, dict) and REQUIRED_METRIC_FIELDS - set(spec)
+    }
+    if malformed:
+        raise ValueError(f"{exp_name} has malformed metric entries in reference.json: {malformed}")
+    return set(metrics)
+
+
+def _check_metric_coverage(exp_name: str, method_name: str, metrics: dict[str, float], reference: dict) -> None:
+    missing = sorted(_reference_metrics(reference, exp_name) - set(metrics))
+    if missing:
+        raise KeyError(f"{exp_name}/{method_name} did not compute reference metrics: {missing}")
 
 
 def _lookup_nested_nfe(mapping: object, method_name: str) -> float | None:
@@ -99,7 +136,7 @@ def _method_nfe(manifest: dict, exp_dir: Path, subdir: str, method_name: str) ->
     )
 
 
-def _evaluate_output_dir(output_dir: Path) -> dict:
+def _evaluate_output_dir(output_dir: Path, reference: dict) -> dict:
     target_path = output_dir / "targets.pt"
     manifest_path = output_dir / "manifest.json"
     if not target_path.exists():
@@ -118,14 +155,20 @@ def _evaluate_output_dir(output_dir: Path) -> dict:
             raise FileNotFoundError(f"missing experiment output directory: {exp_dir}")
         indices = _train_indices(int(target.shape[0]), manifest, subdir)
         exp_name = f"{prefix}_{subdir}"
-        exp_scores = {"results": {}}
+        exp_scores = {
+            "slice": SLICE_NAME,
+            "split_version": SPLIT_VERSION,
+            "num_samples": int(indices.numel()),
+            "results": {},
+        }
         for pred_path in _prediction_files(exp_dir):
             method_name = pred_path.stem
             pred = torch.load(pred_path, map_location="cpu")
             if int(pred.shape[0]) != int(target.shape[0]):
                 raise ValueError(f"{pred_path} has {pred.shape[0]} samples but targets have {target.shape[0]}")
-            metrics = evaluate_pair(pred[indices], target[indices])
+            metrics = _split_metrics(pred[indices], target[indices])
             metrics["nfe"] = _method_nfe(manifest, exp_dir, subdir, method_name)
+            _check_metric_coverage(exp_name, method_name, metrics, reference)
             exp_scores["results"][method_name] = metrics
         if not exp_scores["results"]:
             raise FileNotFoundError(f"no prediction artifacts found under {exp_dir}")
@@ -137,13 +180,18 @@ def main() -> None:
     args = parse_args()
     output_dir = Path(args.output_dir)
     scores_path = Path(args.scores)
+    reference = _load_json(Path(args.reference))
     if args.append and scores_path.exists():
         scores = _load_json(scores_path)
         scores.setdefault("experiments", {})
+        scores.setdefault("slice", SLICE_NAME)
+        scores.setdefault("split_version", SPLIT_VERSION)
+        scores.setdefault("output_dirs", [])
     else:
-        scores = {"experiments": {}}
+        scores = {"slice": SLICE_NAME, "split_version": SPLIT_VERSION, "output_dirs": [], "experiments": {}}
 
-    scores["experiments"].update(_evaluate_output_dir(output_dir))
+    scores["output_dirs"].append(str(output_dir))
+    scores["experiments"].update(_evaluate_output_dir(output_dir, reference))
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
