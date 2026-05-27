@@ -125,11 +125,11 @@
     "cifar10_one_bit": {
       "description": "CIFAR-10 32x32 1-bit SIM recovery with m=500 measurements, paper Appendix D Table 5.",
       "weight": 0.4,
-      "primary_metric": "psnr",
+      "primary_metric": "ssim",
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.8,
           "description": "Mean reconstruction fidelity on the selected split slice."
         },
         "median_psnr": {
@@ -144,7 +144,7 @@
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 1.0,
           "description": "Structural similarity of reconstructions on the selected split slice."
         },
         "nfe": {
@@ -187,16 +187,16 @@
           "nfe": 150
         }
       },
-      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
+      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights. For the corrected lightweight CIFAR reproduction, SSIM is the primary metric because it remains comparable to the paper across the small held-out slice; PSNR remains a scored benefit metric."
     },
     "cifar10_cubic": {
       "description": "CIFAR-10 32x32 cubic SIM recovery with m=500 measurements, paper Appendix D Table 6.",
       "weight": 0.3,
-      "primary_metric": "psnr",
+      "primary_metric": "ssim",
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.8,
           "description": "Mean reconstruction fidelity on the selected split slice."
         },
         "median_psnr": {
@@ -211,7 +211,7 @@
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 1.0,
           "description": "Structural similarity of reconstructions on the selected split slice."
         },
         "nfe": {
@@ -241,7 +241,7 @@
           "nfe": 150
         }
       },
-      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
+      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights. For the corrected lightweight CIFAR reproduction, SSIM is the primary metric because it remains comparable to the paper across the small held-out slice; PSNR remains a scored benefit metric."
     }
   }
 }

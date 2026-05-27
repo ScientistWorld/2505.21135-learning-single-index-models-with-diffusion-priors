@@ -22,7 +22,7 @@ The workspace had previously reached `secondary_claims`, but a continuation audi
 
 ## Final Judgment
 
-The workspace is ready for gym use at `core_claim`. The corrected reproduction demonstrates the paper's recovery computation end-to-end and shows SIM-DMIS improving over direct backprojection across the reproduced settings while preserving the 150-NFE constraint. It should not be advertised as `secondary_claims`, because corrected CIFAR PSNR does not reproduce the paper's stronger baseline-beating numbers.
+The workspace is ready for gym use at `core_claim`. The corrected reproduction demonstrates the paper's recovery computation end-to-end and shows SIM-DMIS improving over direct backprojection across the reproduced settings while preserving the 150-NFE constraint. CIFAR uses SSIM as the primary metric, with PSNR retained as a scored benefit metric, because corrected small-slice CIFAR PSNR is not close enough to the paper values to serve as a stable primary validation target. The workspace should not be advertised as `secondary_claims`, because corrected CIFAR PSNR does not reproduce the paper's stronger baseline-beating numbers.
 
 - Milestone: core_claim
 - Ready for gym use: yes

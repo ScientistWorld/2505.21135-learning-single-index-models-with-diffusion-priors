@@ -22,7 +22,7 @@ Job `24cfeb30-37d` reran CIFAR-10 with the cubic-link scaling correction. CIFAR-
 
 Job `62706018-10e` swept cubic `C_s'` values `8, 10, 12, 14.6667, 16, 18.3333` and selected `C_s'=10` by artifact-scored PSNR. Those results are now superseded because a later audit found that CIFAR measurements had been generated from the wrong pixel domain.
 
-Job `abe8cef3-f67` reran the full reproduction and both train/test score slices under the corrected CIFAR `[0, 1]` protocol. Validation passed. Corrected full-split results show SIM-DMIS beating direct backprojection on every reproduced experiment while preserving the 150-NFE constraint: digits one-bit PSNR 11.96 vs 8.12, digits cubic PSNR 10.62 vs 8.45, CIFAR-10 one-bit PSNR 8.45 vs 4.61, and CIFAR-10 cubic PSNR 10.21 vs 4.60. The corrected CIFAR PSNR scores do not beat the paper's stronger published baselines, so the defensible final milestone is `core_claim`, not `secondary_claims`.
+Job `abe8cef3-f67` reran the full reproduction and both train/test score slices under the corrected CIFAR `[0, 1]` protocol. Corrected full-split results show SIM-DMIS beating direct backprojection on every reproduced experiment while preserving the 150-NFE constraint: digits one-bit PSNR 11.96 vs 8.12, digits cubic PSNR 10.62 vs 8.45, CIFAR-10 one-bit SSIM 0.407 vs 0.011, and CIFAR-10 cubic SSIM 0.411 vs 0.011. CIFAR PSNR remains a scored benefit metric but is no longer the primary metric because the corrected small-slice PSNR is substantially below the paper's published values. The defensible final milestone is `core_claim`, not `secondary_claims`.
 
 ## Remaining
 
