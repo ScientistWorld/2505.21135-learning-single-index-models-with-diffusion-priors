@@ -3,7 +3,8 @@
   "split_version": "anti_shortcut_sample_split_v1",
   "output_dirs": [
     "outputs/digits",
-    "outputs/cifar"
+    "outputs/cifar",
+    "outputs/cifar_cubic_cs_10"
   ],
   "experiments": {
     "digits_cubic": {
@@ -90,11 +91,11 @@
       "num_samples": 4,
       "results": {
         "SIM-DMIS": {
-          "psnr": 11.8269601796665,
-          "ssim": 0.46764737367630005,
-          "normalized_l1": 0.21723313629627228,
-          "median_psnr": 12.162435531616211,
-          "p25_psnr": 11.031579971313477,
+          "psnr": 17.262708036245492,
+          "ssim": 0.6176775693893433,
+          "normalized_l1": 0.1116802915930748,
+          "median_psnr": 17.47149658203125,
+          "p25_psnr": 16.450660705566406,
           "nfe": 150.0
         },
         "backprojection": {
