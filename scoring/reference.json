@@ -107,12 +107,6 @@
           "ssim": 0.51,
           "nfe": 50
         },
-        "SIM-DMFIS": {
-          "type": "proposed",
-          "psnr": 8.48,
-          "ssim": 0.03,
-          "nfe": 150
-        },
         "SIM-DMIS": {
           "type": "proposed",
           "psnr": 17.56,

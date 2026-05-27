@@ -24,9 +24,13 @@ Job `62706018-10e` swept cubic `C_s'` values `8, 10, 12, 14.6667, 16, 18.3333` a
 
 Job `abe8cef3-f67` reran the full reproduction and both train/test score slices under the corrected CIFAR `[0, 1]` protocol. Corrected full-split results show SIM-DMIS beating direct backprojection on every reproduced experiment while preserving the 150-NFE constraint: digits one-bit PSNR 11.96 vs 8.12, digits cubic PSNR 10.62 vs 8.45, CIFAR-10 one-bit SSIM 0.407 vs 0.011, and CIFAR-10 cubic SSIM 0.411 vs 0.011. CIFAR PSNR remains a scored benefit metric but is no longer the primary metric because the corrected small-slice PSNR is substantially below the paper's published values. The defensible final milestone is `core_claim`, not `secondary_claims`.
 
+Current iteration fixes one paper-reference bookkeeping error: FFHQ cubic Table 2 does not report SIM-DMFIS, so the scaled `digits_cubic` reference no longer includes the 1-bit SIM-DMFIS values. A GPU test job is prepared to sweep only `C_s` and `C_s'` for CIFAR-10 one-bit and cubic SIM-DMIS under the corrected protocol; this is an attempt to improve the CIFAR appendix scores without changing the algorithm or NFE budget.
+
 ## Remaining
 
 To reach higher milestones, the CIFAR path needs better corrected-domain reconstruction quality, especially PSNR against the paper's one-bit and cubic baseline references. The current gym is usable for improving the recovery method because the evaluator reads artifacts, includes benefit and NFE constraint metrics, and has visible/held-out split scores.
+
+The next submitted job writes candidate scores to `scoring/cifar_sweep_*.json`, reports the selected SSIM-best one-bit and cubic settings, and updates `scoring/scores.json` only through artifact evaluation.
 
 ## Issues
 

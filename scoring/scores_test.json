@@ -11,14 +11,6 @@
       "split_version": "anti_shortcut_sample_split_v1",
       "num_samples": 16,
       "results": {
-        "SIM-DMFIS": {
-          "psnr": 8.676041707759296,
-          "median_psnr": 8.728878021240234,
-          "p25_psnr": 8.1693115234375,
-          "ssim": 0.2361469864845276,
-          "normalized_l1": 0.272510290145874,
-          "nfe": 150.0
-        },
         "SIM-DMIS": {
           "psnr": 10.820877323466362,
           "median_psnr": 11.13009262084961,

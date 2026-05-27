@@ -72,6 +72,7 @@ outputs/
 logs/
 scoring/*_cs_*.json
 scoring/*_sweep.json
+scoring/cifar_sweep_*.json
 .venv/
 venv/
 env/

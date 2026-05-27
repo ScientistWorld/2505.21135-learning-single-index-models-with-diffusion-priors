@@ -37,5 +37,9 @@
 - SIM-DMIS improves over direct backprojection on all four reproduced experiments while preserving the 150-NFE constraint: CIFAR-10 one-bit PSNR 8.45 vs 4.61 and CIFAR-10 cubic PSNR 10.21 vs 4.60.
 - The corrected CIFAR PSNR values no longer support the previous `secondary_claims` milestone against the paper's stronger baseline references, so the final verified milestone is `core_claim`.
 
+### [2026-05-27 18:09] - core_claim
+- Fixed `scoring/reference.json` so the scaled cubic reference no longer lists SIM-DMFIS numbers copied from the 1-bit FFHQ table; FFHQ cubic Table 2 does not report SIM-DMFIS.
+- Prepared a CIFAR-only compute sweep over the paper's `C_s` and `C_s'` scaling parameters under the corrected `[0, 1]` protocol to try improving the appendix reproduction while preserving SIM-DMIS and the 150-NFE constraint.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopping; continuing from verified `core_claim` with a CIFAR scaling sweep aimed at improving the appendix reproduction.

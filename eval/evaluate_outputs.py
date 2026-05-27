@@ -15,6 +15,23 @@ DATASET_PREFIX = {
 }
 
 
+def supported_methods(exp_name: str) -> set[str] | None:
+    """Return methods listed in reference.json, if available.
+
+    Some method scripts emit extra diagnostic artifacts. The score contract is
+    the paper-reported experiment table, so the reusable evaluator filters out
+    artifacts that are not part of that experiment's scoring target.
+    """
+    reference_path = Path("scoring/reference.json")
+    if not reference_path.exists():
+        return None
+    reference = json.loads(reference_path.read_text())
+    try:
+        return set(reference["experiments"][exp_name]["results"])
+    except KeyError:
+        return None
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="outputs/digits")
@@ -46,7 +63,10 @@ def main() -> None:
     for subdir in manifest.get("experiments", {}):
         exp_name = f"{prefix}_{subdir}"
         exp_scores = {"results": {}}
+        allowed = supported_methods(exp_name)
         for method_name in ("backprojection", "SIM-DMS", "SIM-DMFIS", "SIM-DMIS"):
+            if allowed is not None and method_name not in allowed:
+                continue
             pred_path = out / subdir / f"{method_name}.pt"
             if not pred_path.exists():
                 continue
