@@ -38,5 +38,4 @@
 - The corrected CIFAR PSNR values no longer support the previous `secondary_claims` milestone against the paper's stronger baseline references, so the final verified milestone is `core_claim`.
 
 ## Stop Justification
-- The corrected package implements and evaluates the paper's SIM-DMIS computation end-to-end and demonstrates reconstruction gains over direct backprojection with the NFE constraint preserved.
-- Higher milestones are not claimed because the corrected CIFAR PSNR scores do not reproduce the paper's secondary baseline-beating CIFAR results.
+- Completed at milestone `core_claim`.
