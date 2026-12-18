@@ -7,18 +7,18 @@
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Mean per-image PSNR (dB) of the [0, 1] reconstruction against the hidden image; capped at 100 dB."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Mean per-image SSIM (11x11 Gaussian window, sigma 1.5, data range 1)."
         },
         "lpips": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, native 32x32), the paper's perceptual metric; capped at 1."
+          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, at the native 32x32 resolution), the paper's perceptual metric; capped at 1. Values are on a smaller scale than the paper's LPIPS column (the paper does not state its backbone or resolution)."
         },
         "nfe": {
           "higher_is_better": false,
@@ -78,18 +78,18 @@
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Mean per-image PSNR (dB) of the [0, 1] reconstruction against the hidden image; capped at 100 dB."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Mean per-image SSIM (11x11 Gaussian window, sigma 1.5, data range 1)."
         },
         "lpips": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, native 32x32), the paper's perceptual metric; capped at 1."
+          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, at the native 32x32 resolution), the paper's perceptual metric; capped at 1. Values are on a smaller scale than the paper's LPIPS column (the paper does not state its backbone or resolution)."
         },
         "nfe": {
           "higher_is_better": false,
@@ -130,18 +130,18 @@
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Mean per-image PSNR (dB) of the [0, 1] reconstruction against the hidden image; capped at 100 dB."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Mean per-image SSIM (11x11 Gaussian window, sigma 1.5, data range 1)."
         },
         "lpips": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, native 32x32), the paper's perceptual metric; capped at 1."
+          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, at the native 32x32 resolution), the paper's perceptual metric; capped at 1. Values are on a smaller scale than the paper's LPIPS column (the paper does not state its backbone or resolution)."
         },
         "nfe": {
           "higher_is_better": false,
@@ -191,5 +191,6 @@
       "notes": "Paper numbers: Table 5 (m = 1000). The reference solver uses the m = 500 constants (C_s = 55, C_s' = 50); t* adapts through sqrt(m). Same scaled setup as cifar10_one_bit."
     }
   },
-  "_notes": "Earlier iterations scored 8x8 sklearn digits; that setting was dropped because a constant mean image and a nearest-training-image search tied the reference there (REDTEAM.md). Paper FFHQ/ImageNet numbers (Tables 1-4, 256x256) are not on this gym's scale and are not listed."
+  "_notes": "Earlier iterations scored 8x8 sklearn digits; that setting was dropped because a constant mean image and a nearest-training-image search tied the reference there (REDTEAM.md). Paper FFHQ/ImageNet numbers (Tables 1-4, 256x256) are not on this gym's scale and are not listed.",
+  "_ranking_weights": "PSNR and SSIM are both pixel-fidelity (distortion) metrics and move together; each gets coefficient 0.5 so that fidelity and perceptual quality (LPIPS, coefficient 1.0) carry equal weight. With equal coefficients on all three, a closed-form linear (LMMSE) estimator built from dataset statistics, which wins on PSNR by producing blurry posterior-mean images, tied the reference (hardening smoke run, HARDENING.md). NFE has coefficient 0: the 150-NFE budget is a hard constraint enforced by the evaluator."
 }
