@@ -1,0 +1,71 @@
+{
+  "slice": "test",
+  "split_version": "anti_shortcut_sample_split_v1",
+  "output_dirs": [
+    "outputs/digits"
+  ],
+  "experiments": {
+    "digits_cubic": {
+      "slice": "test",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMS": {
+          "psnr": 8.802403790908759,
+          "median_psnr": 8.7548189163208,
+          "p25_psnr": 7.9670281410217285,
+          "ssim": 0.23580250144004822,
+          "normalized_l1": 0.2786959707736969,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.682431423224099,
+          "median_psnr": 8.739481925964355,
+          "p25_psnr": 8.171460151672363,
+          "ssim": 0.2365787923336029,
+          "normalized_l1": 0.27222853899002075,
+          "nfe": 0.0
+        }
+      }
+    },
+    "digits_one_bit": {
+      "slice": "test",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMFIS": {
+          "psnr": 8.070111907930464,
+          "median_psnr": 7.980113983154297,
+          "p25_psnr": 7.875219345092773,
+          "ssim": 0.19597090780735016,
+          "normalized_l1": 0.298412024974823,
+          "nfe": 150.0
+        },
+        "SIM-DMIS": {
+          "psnr": 12.460520986841903,
+          "median_psnr": 12.143794059753418,
+          "p25_psnr": 11.387340545654297,
+          "ssim": 0.546157717704773,
+          "normalized_l1": 0.155218705534935,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 12.383184211855248,
+          "median_psnr": 12.036813735961914,
+          "p25_psnr": 11.284645080566406,
+          "ssim": 0.5390514135360718,
+          "normalized_l1": 0.15695728361606598,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.13739814302804,
+          "median_psnr": 8.019899368286133,
+          "p25_psnr": 7.934317111968994,
+          "ssim": 0.20487739145755768,
+          "normalized_l1": 0.29592734575271606,
+          "nfe": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slice": "train",
+  "split_version": "anti_shortcut_sample_split_v1",
+  "output_dirs": [
+    "outputs/digits"
+  ],
+  "experiments": {
+    "digits_cubic": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMS": {
+          "psnr": 8.55920901395193,
+          "median_psnr": 8.489147186279297,
+          "p25_psnr": 7.310039520263672,
+          "ssim": 0.23856568336486816,
+          "normalized_l1": 0.2890545725822449,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.235318581360577,
+          "median_psnr": 8.28103256225586,
+          "p25_psnr": 7.963397979736328,
+          "ssim": 0.2033035159111023,
+          "normalized_l1": 0.2858497202396393,
+          "nfe": 0.0
+        }
+      }
+    },
+    "digits_one_bit": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMFIS": {
+          "psnr": 8.060185997794601,
+          "median_psnr": 7.9961838722229,
+          "p25_psnr": 7.841962814331055,
+          "ssim": 0.21714898943901062,
+          "normalized_l1": 0.29513126611709595,
+          "nfe": 150.0
+        },
+        "SIM-DMIS": {
+          "psnr": 12.488169956380112,
+          "median_psnr": 13.37603759765625,
+          "p25_psnr": 11.400592803955078,
+          "ssim": 0.5719559192657471,
+          "normalized_l1": 0.15022550523281097,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 12.36546831054179,
+          "median_psnr": 13.337385177612305,
+          "p25_psnr": 11.2868070602417,
+          "ssim": 0.5648370981216431,
+          "normalized_l1": 0.15261845290660858,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.109077487551536,
+          "median_psnr": 8.046359062194824,
+          "p25_psnr": 7.8686628341674805,
+          "ssim": 0.22246553003787994,
+          "normalized_l1": 0.2931023836135864,
+          "nfe": 0.0
+        }
+      }
+    }
+  }
+}

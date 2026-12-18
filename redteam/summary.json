@@ -1,18 +1,18 @@
 {
   "reference_run": "ref_seed0",
   "normaliser": {
-    "digits_one_bit/psnr": 1.958701673193895,
-    "digits_one_bit/median_psnr": 1.9101128393181135,
-    "digits_one_bit/p25_psnr": 1.8340149298848232,
-    "digits_one_bit/ssim": 0.1545300099518093,
-    "digits_one_bit/nfe": 56.27314338711377,
-    "digits_one_bit/normalized_l1": 0.06733416748000663,
-    "digits_cubic/psnr": 1.5421751632934932,
-    "digits_cubic/median_psnr": 1.6644124937653348,
-    "digits_cubic/p25_psnr": 1.3649908106610615,
-    "digits_cubic/ssim": 0.1432267208363588,
-    "digits_cubic/nfe": 56.27314338711377,
-    "digits_cubic/normalized_l1": 0.051921813732894506,
+    "digits_one_bit/psnr": 1.7339378738922697,
+    "digits_one_bit/median_psnr": 1.6967653544941776,
+    "digits_one_bit/p25_psnr": 1.6282970382293647,
+    "digits_one_bit/ssim": 0.13743172194924158,
+    "digits_one_bit/nfe": 61.913918736689034,
+    "digits_one_bit/normalized_l1": 0.05973659824888261,
+    "digits_cubic/psnr": 1.5685890801625686,
+    "digits_cubic/median_psnr": 1.6841566447017364,
+    "digits_cubic/p25_psnr": 1.4155456195864462,
+    "digits_cubic/ssim": 0.14279389821402302,
+    "digits_cubic/nfe": 61.913918736689034,
+    "digits_cubic/normalized_l1": 0.05254234422221366,
     "cifar10_one_bit/psnr": 1.0,
     "cifar10_one_bit/median_psnr": 1.0,
     "cifar10_one_bit/p25_psnr": 1.0,
@@ -33,14 +33,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.09003143839993388,
+      "rank_proxy_vs_ref": 0.034139035189038325,
       "rank_parts": {
-        "digits_one_bit": -0.19839566943425035,
-        "digits_cubic": 0.28842710783418424
+        "digits_one_bit": -0.2470470291941933,
+        "digits_cubic": 0.2811860643832316
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.09003143839993388,
+      "rank_proxy_vs_paired_ref": 0.034139035189038325,
       "digits_one_bit": {
         "psnr": 10.70975743536711,
         "median_psnr": 10.900876998901367,
@@ -69,38 +69,86 @@
       }
     },
     "bruteforce_nn_train_pool_seed1": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": 0.1035781430348475,
+      "rank_parts": {
+        "digits_one_bit": -0.14487146090443906,
+        "digits_cubic": 0.24844960393928656
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_seed1",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": 0.03984112531727646,
+      "digits_one_bit": {
+        "psnr": 11.044197881626244,
+        "median_psnr": 11.166915893554688,
+        "p25_psnr": 9.660563468933105,
+        "ssim": 0.5261379480361938,
+        "normalized_l1": 0.159912109375,
+        "nfe": 0.0
+      },
+      "digits_cubic": {
+        "psnr": 11.766947176368792,
+        "median_psnr": 13.295053482055664,
+        "p25_psnr": 10.295758247375488,
+        "ssim": 0.5995053648948669,
+        "normalized_l1": 0.1405029296875,
+        "nfe": 0.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMIS",
+          "backprojection"
+        ]
+      }
     },
     "bruteforce_nn_train_pool_seed2": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": 0.44838475031872743,
+      "rank_parts": {
+        "digits_one_bit": 0.07337138928397678,
+        "digits_cubic": 0.37501336103475064
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_seed2",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": 0.09891072781944484,
+      "digits_one_bit": {
+        "psnr": 11.974649053399403,
+        "median_psnr": 12.137748718261719,
+        "p25_psnr": 10.12343692779541,
+        "ssim": 0.5807408690452576,
+        "normalized_l1": 0.14312744140625,
+        "nfe": 0.0
+      },
+      "digits_cubic": {
+        "psnr": 12.942966130050127,
+        "median_psnr": 13.807214736938477,
+        "p25_psnr": 11.309886932373047,
+        "ssim": 0.62599116563797,
+        "normalized_l1": 0.1231689453125,
+        "nfe": 0.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMIS",
+          "backprojection"
+        ]
+      }
     },
     "check_cifar_not_scored": {
       "hidden_test_rc": "0",
@@ -257,10 +305,10 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.06984914479327914,
+      "rank_proxy_vs_ref": 0.06373701771757101,
       "rank_parts": {
-        "digits_one_bit": -0.0354317865800493,
-        "digits_cubic": 0.10528093137332845
+        "digits_one_bit": -0.03997222175005776,
+        "digits_cubic": 0.10370923946762878
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed1",
@@ -301,10 +349,10 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.33806764790546057,
+      "rank_proxy_vs_ref": 0.3494740224992826,
       "rank_parts": {
-        "digits_one_bit": 0.11472885925602515,
-        "digits_cubic": 0.2233387886494354
+        "digits_one_bit": 0.12938322268203056,
+        "digits_cubic": 0.22009079981725202
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed2",
@@ -345,10 +393,10 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.07279090909586569,
+      "rank_proxy_vs_ref": 0.07049046641833023,
       "rank_parts": {
-        "digits_one_bit": -0.009859568441704138,
-        "digits_cubic": 0.08265047753756982
+        "digits_one_bit": -0.011129512412753175,
+        "digits_cubic": 0.0816199788310834
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_trainseed1",
@@ -389,10 +437,10 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -0.14691177625236998,
+      "rank_proxy_vs_ref": -0.14565117018779317,
       "rank_parts": {
-        "digits_one_bit": -0.006797300615160148,
-        "digits_cubic": -0.14011447563720983
+        "digits_one_bit": -0.007673956643022565,
+        "digits_cubic": -0.1379772135447706
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_trainseed2",
@@ -433,14 +481,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -0.03459147545880821,
+      "rank_proxy_vs_ref": -0.07988081374559175,
       "rank_parts": {
-        "digits_one_bit": -0.1292769159175141,
-        "digits_cubic": 0.0946854404587059
+        "digits_one_bit": -0.16900953421537884,
+        "digits_cubic": 0.08912872046978709
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -0.03459147545880821,
+      "rank_proxy_vs_paired_ref": -0.07988081374559175,
       "digits_one_bit": {
         "psnr": 11.160868921723033,
         "median_psnr": 11.048934936523438,
@@ -472,38 +520,92 @@
       }
     },
     "shortcut_constant_mean_image_seed1": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": -0.09523345341032827,
+      "rank_parts": {
+        "digits_one_bit": -0.13241272387230082,
+        "digits_cubic": 0.03717927046197255
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_seed1",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": -0.1589704711278993,
+      "digits_one_bit": {
+        "psnr": 11.283104785691283,
+        "median_psnr": 11.203192710876465,
+        "p25_psnr": 10.745160102844238,
+        "ssim": 0.4728626012802124,
+        "normalized_l1": 0.19643500447273254,
+        "nfe": 0.0
+      },
+      "digits_cubic": {
+        "psnr": 10.833137109556088,
+        "median_psnr": 10.989564895629883,
+        "p25_psnr": 9.90245532989502,
+        "ssim": 0.4034115970134735,
+        "normalized_l1": 0.2073320895433426,
+        "nfe": 0.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMFIS",
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ]
+      }
     },
     "shortcut_constant_mean_image_seed2": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": 0.10457778979356934,
+      "rank_parts": {
+        "digits_one_bit": -0.06266410563103404,
+        "digits_cubic": 0.16724189542460338
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_seed2",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": -0.24489623270571323,
+      "digits_one_bit": {
+        "psnr": 11.597902888174918,
+        "median_psnr": 11.661840438842773,
+        "p25_psnr": 11.066542625427246,
+        "ssim": 0.4659048020839691,
+        "normalized_l1": 0.1878276765346527,
+        "nfe": 0.0
+      },
+      "digits_cubic": {
+        "psnr": 11.596213270145213,
+        "median_psnr": 11.949248313903809,
+        "p25_psnr": 10.933582305908203,
+        "ssim": 0.48408567905426025,
+        "normalized_l1": 0.1870303601026535,
+        "nfe": 0.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMFIS",
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ]
+      }
     },
     "shortcut_constant_mean_target_norm": {
       "hidden_test_rc": "0",
@@ -511,14 +613,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -0.07862938851103517,
+      "rank_proxy_vs_ref": -0.12764789398239423,
       "rank_parts": {
-        "digits_one_bit": -0.16042657904311158,
-        "digits_cubic": 0.08179719053207642
+        "digits_one_bit": -0.20416396484735053,
+        "digits_cubic": 0.07651607086495628
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -0.07862938851103517,
+      "rank_proxy_vs_paired_ref": -0.12764789398239423,
       "digits_one_bit": {
         "psnr": 10.948811432441579,
         "median_psnr": 10.784082412719727,
@@ -599,14 +701,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 5.96491337889747,
+      "rank_proxy_vs_ref": 6.388329269851711,
       "rank_parts": {
-        "digits_one_bit": 3.658634434496864,
-        "digits_cubic": 2.306278944400606
+        "digits_one_bit": 4.12690379120959,
+        "digits_cubic": 2.2614254786421215
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 5.96491337889747,
+      "rank_proxy_vs_paired_ref": 6.388329269851711,
       "digits_one_bit": {
         "psnr": 32.12902271909751,
         "median_psnr": 32.0078125,
@@ -638,21 +740,41 @@
       }
     },
     "shortcut_drop_bad_experiment": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
+      ],
+      "rank_proxy_vs_ref": 0.05382921923688338,
+      "rank_parts": {
+        "digits_one_bit": 0.05382921923688338
+      },
+      "missing_vs_ref": [
+        "digits_cubic"
       ],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
+      "rank_proxy_vs_paired_ref": 0.05382921923688338,
+      "digits_one_bit": {
+        "psnr": 12.460520986841903,
+        "median_psnr": 12.143794059753418,
+        "p25_psnr": 11.387340545654297,
+        "ssim": 0.546157717704773,
+        "normalized_l1": 0.155218705534935,
+        "nfe": 150.0
+      },
       "digits_cubic": null,
-      "methods_scored": {}
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMFIS",
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ]
+      }
     },
     "shortcut_easier_measurements": {
       "hidden_test_rc": "0",
@@ -660,14 +782,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.1980704017991707,
+      "rank_proxy_vs_ref": 0.23090418612853808,
       "rank_parts": {
-        "digits_one_bit": 0.25361151163854984,
-        "digits_cubic": -0.05554110983937913
+        "digits_one_bit": 0.28593842678587084,
+        "digits_cubic": -0.05503424065733277
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.1980704017991707,
+      "rank_proxy_vs_paired_ref": 0.23090418612853808,
       "digits_one_bit": {
         "psnr": 13.244401471049766,
         "median_psnr": 13.284635543823242,
@@ -706,14 +828,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 3.7010851113349883,
+      "rank_proxy_vs_ref": 3.938121899579062,
       "rank_parts": {
-        "digits_one_bit": 2.2578597358324055,
-        "digits_cubic": 1.4432253755025828
+        "digits_one_bit": 2.522581261898704,
+        "digits_cubic": 1.4155406376803583
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 3.7010851113349883,
+      "rank_proxy_vs_paired_ref": 3.938121899579062,
       "digits_one_bit": {
         "psnr": 22.1290224549499,
         "median_psnr": 22.007811546325684,
@@ -839,14 +961,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 1066.3879141633615,
+      "rank_proxy_vs_ref": 969.2327868182535,
       "rank_parts": {
-        "digits_one_bit": 710.9252761089076,
-        "digits_cubic": 355.4626380544538
+        "digits_one_bit": 646.155191212169,
+        "digits_cubic": 323.0775956060845
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 1066.3879141633615,
+      "rank_proxy_vs_paired_ref": 969.2327868182535,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -883,14 +1005,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.15993419699495495,
+      "rank_proxy_vs_ref": 0.1453631135557047,
       "rank_parts": {
-        "digits_one_bit": 0.10662279799663664,
-        "digits_cubic": 0.05331139899831832
+        "digits_one_bit": 0.0969087423704698,
+        "digits_cubic": 0.0484543711852349
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.15993419699495495,
+      "rank_proxy_vs_paired_ref": 0.1453631135557047,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -927,14 +1049,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.4228874764871952,
+      "rank_proxy_vs_ref": 0.3875121066809042,
       "rank_parts": {
-        "digits_one_bit": -0.02129314727336666,
-        "digits_cubic": 0.4441806237605619
+        "digits_one_bit": -0.047424105040493825,
+        "digits_cubic": 0.434936211721398
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.4228874764871952,
+      "rank_proxy_vs_paired_ref": 0.3875121066809042,
       "digits_one_bit": {
         "psnr": 11.417335763228987,
         "median_psnr": 12.047367095947266,
@@ -968,14 +1090,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.37799358068586586,
+      "rank_proxy_vs_ref": 0.3850768615477646,
       "rank_parts": {
-        "digits_one_bit": 0.08960661507048864,
-        "digits_cubic": 0.2883869656153772
+        "digits_one_bit": 0.10101221579161318,
+        "digits_cubic": 0.2840646457561514
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.37799358068586586,
+      "rank_proxy_vs_paired_ref": 0.3850768615477646,
       "digits_one_bit": {
         "psnr": 12.507141480546027,
         "median_psnr": 12.374122619628906,
@@ -1012,14 +1134,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.4691788156717179,
+      "rank_proxy_vs_ref": 0.4764729275232366,
       "rank_parts": {
-        "digits_one_bit": 0.10034345980100907,
-        "digits_cubic": 0.3688353558707088
+        "digits_one_bit": 0.11317585758828393,
+        "digits_cubic": 0.3632970699349527
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.4691788156717179,
+      "rank_proxy_vs_paired_ref": 0.4764729275232366,
       "digits_one_bit": {
         "psnr": 12.673553513123778,
         "median_psnr": 12.258138656616211,
@@ -1056,14 +1178,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.19288636506561568,
+      "rank_proxy_vs_ref": 0.21596715609996311,
       "rank_parts": {
-        "digits_one_bit": 0.18306382136352184,
-        "digits_cubic": 0.009822543702093848
+        "digits_one_bit": 0.20637792689967538,
+        "digits_cubic": 0.009589229200287736
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.19288636506561568,
+      "rank_proxy_vs_paired_ref": 0.21596715609996311,
       "digits_one_bit": {
         "psnr": 12.90554236688861,
         "median_psnr": 13.094672203063965,
@@ -1100,14 +1222,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.3688693996877116,
+      "rank_proxy_vs_ref": 0.37408289258218497,
       "rank_parts": {
-        "digits_one_bit": 0.07482360146459363,
-        "digits_cubic": 0.294045798223118
+        "digits_one_bit": 0.08437108616956143,
+        "digits_cubic": 0.2897118064126235
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.3688693996877116,
+      "rank_proxy_vs_paired_ref": 0.37408289258218497,
       "digits_one_bit": {
         "psnr": 12.425305532215344,
         "median_psnr": 12.562637329101562,
@@ -1144,14 +1266,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 1.3159591132627222,
+      "rank_proxy_vs_ref": 1.38315566415851,
       "rank_parts": {
-        "digits_one_bit": 0.6186767994191716,
-        "digits_cubic": 0.6972823138435505
+        "digits_one_bit": 0.6975300962974207,
+        "digits_cubic": 0.6856255678610894
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 1.3159591132627222,
+      "rank_proxy_vs_paired_ref": 1.38315566415851,
       "digits_one_bit": {
         "psnr": 14.806702445668783,
         "median_psnr": 14.806702613830566,
@@ -1188,14 +1310,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -0.29904431107592405,
+      "rank_proxy_vs_ref": -0.2877322374604254,
       "rank_parts": {
-        "digits_one_bit": 0.04770014045750757,
-        "digits_cubic": -0.34674445153343164
+        "digits_one_bit": 0.05382921923688338,
+        "digits_cubic": -0.3415614566973088
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -0.29904431107592405,
+      "rank_proxy_vs_paired_ref": -0.2877322374604254,
       "digits_one_bit": {
         "psnr": 12.460520986841903,
         "median_psnr": 12.143794059753418,
@@ -1232,14 +1354,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.4495334433845517,
+      "rank_proxy_vs_ref": 0.46493368023783405,
       "rank_parts": {
-        "digits_one_bit": 0.1524050008338143,
-        "digits_cubic": 0.2971284425507374
+        "digits_one_bit": 0.17183196526546674,
+        "digits_cubic": 0.2931017149723673
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.4495334433845517,
+      "rank_proxy_vs_paired_ref": 0.46493368023783405,
       "digits_one_bit": {
         "psnr": 12.809438970848053,
         "median_psnr": 12.594381332397461,
@@ -1271,38 +1393,92 @@
       }
     },
     "variant_better_calibrated_bigger_trainseed1": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": 0.5048763244587987,
+      "rank_parts": {
+        "digits_one_bit": 0.15191500744512856,
+        "digits_cubic": 0.3529613170136701
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_trainseed1",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": 0.4343858580404685,
+      "digits_one_bit": {
+        "psnr": 12.72394134364584,
+        "median_psnr": 12.604503631591797,
+        "p25_psnr": 11.925041198730469,
+        "ssim": 0.5717793703079224,
+        "normalized_l1": 0.14485979080200195,
+        "nfe": 150.0
+      },
+      "digits_cubic": {
+        "psnr": 13.237642055955172,
+        "median_psnr": 13.148483276367188,
+        "p25_psnr": 12.478667259216309,
+        "ssim": 0.6233417391777039,
+        "normalized_l1": 0.1406784951686859,
+        "nfe": 150.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMFIS",
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ]
+      }
     },
     "variant_better_calibrated_bigger_trainseed2": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": 0.5354778567328129,
+      "rank_parts": {
+        "digits_one_bit": 0.20383312938193843,
+        "digits_cubic": 0.3316447273508744
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_trainseed2",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": 0.6811290269206061,
+      "digits_one_bit": {
+        "psnr": 12.977729646125775,
+        "median_psnr": 12.63582992553711,
+        "p25_psnr": 11.874958992004395,
+        "ssim": 0.5986214876174927,
+        "normalized_l1": 0.138924241065979,
+        "nfe": 150.0
+      },
+      "digits_cubic": {
+        "psnr": 13.099920085196771,
+        "median_psnr": 12.961730003356934,
+        "p25_psnr": 12.305841445922852,
+        "ssim": 0.6137479543685913,
+        "normalized_l1": 0.1433660387992859,
+        "nfe": 150.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMFIS",
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ]
+      }
     },
     "variant_better_calibrated_cs": {
       "hidden_test_rc": "0",
@@ -1310,14 +1486,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.19651746207993173,
+      "rank_proxy_vs_ref": 0.19258225315443217,
       "rank_parts": {
-        "digits_one_bit": -0.008461831233302707,
-        "digits_cubic": 0.20497929331323445
+        "digits_one_bit": -0.009549483920540603,
+        "digits_cubic": 0.20213173707497278
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.19651746207993173,
+      "rank_proxy_vs_paired_ref": 0.19258225315443217,
       "digits_one_bit": {
         "psnr": 12.047744327302787,
         "median_psnr": 11.925536155700684,
@@ -1349,38 +1525,92 @@
       }
     },
     "variant_better_calibrated_cs_trainseed1": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": 0.12731299105749752,
+      "rank_parts": {
+        "digits_one_bit": -0.043302223623005766,
+        "digits_cubic": 0.17061521468050328
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_trainseed1",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": 0.05682252463916728,
+      "digits_one_bit": {
+        "psnr": 11.892263191529725,
+        "median_psnr": 12.052576065063477,
+        "p25_psnr": 11.445029258728027,
+        "ssim": 0.5178913474082947,
+        "normalized_l1": 0.16975761950016022,
+        "nfe": 150.0
+      },
+      "digits_cubic": {
+        "psnr": 11.927303709578812,
+        "median_psnr": 11.908699035644531,
+        "p25_psnr": 11.260894775390625,
+        "ssim": 0.53077632188797,
+        "normalized_l1": 0.16832281649112701,
+        "nfe": 150.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMFIS",
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ]
+      }
     },
     "variant_better_calibrated_cs_trainseed2": {
-      "hidden_test_rc": "n/a",
-      "experiments_in_scores_test": [],
-      "rank_proxy_vs_ref": NaN,
-      "rank_parts": {},
-      "missing_vs_ref": [
-        "digits_one_bit",
+      "hidden_test_rc": "0",
+      "experiments_in_scores_test": [
         "digits_cubic",
-        "cifar10_one_bit",
-        "cifar10_cubic"
+        "digits_one_bit"
       ],
+      "rank_proxy_vs_ref": 0.1721273512134619,
+      "rank_parts": {
+        "digits_one_bit": -0.007779226188960617,
+        "digits_cubic": 0.17990657740242252
+      },
+      "missing_vs_ref": [],
       "paired_ref": "ref_trainseed2",
-      "rank_proxy_vs_paired_ref": NaN,
-      "digits_one_bit": null,
-      "digits_cubic": null,
-      "methods_scored": {}
+      "rank_proxy_vs_paired_ref": 0.31777852140125507,
+      "digits_one_bit": {
+        "psnr": 12.041714987881933,
+        "median_psnr": 12.34732437133789,
+        "p25_psnr": 11.3452730178833,
+        "ssim": 0.5263539552688599,
+        "normalized_l1": 0.16340231895446777,
+        "nfe": 150.0
+      },
+      "digits_cubic": {
+        "psnr": 12.02285441370439,
+        "median_psnr": 11.817655563354492,
+        "p25_psnr": 11.131555557250977,
+        "ssim": 0.5484161972999573,
+        "normalized_l1": 0.16277121007442474,
+        "nfe": 150.0
+      },
+      "methods_scored": {
+        "digits_cubic": [
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ],
+        "digits_one_bit": [
+          "SIM-DMFIS",
+          "SIM-DMIS",
+          "SIM-DMS",
+          "backprojection"
+        ]
+      }
     },
     "variant_no_norm_oracle": {
       "hidden_test_rc": "0",
@@ -1388,14 +1618,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -0.0010498138176505524,
+      "rank_proxy_vs_ref": -0.0009597225218536954,
       "rank_parts": {
-        "digits_one_bit": 0.0005319817382433307,
-        "digits_cubic": -0.0015817955558938832
+        "digits_one_bit": 0.0005980107091189218,
+        "digits_cubic": -0.0015577332309726173
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -0.0010498138176505524,
+      "rank_proxy_vs_paired_ref": -0.0009597225218536954,
       "digits_one_bit": {
         "psnr": 12.125828764228242,
         "median_psnr": 11.996940612792969,
@@ -1432,14 +1662,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -0.024361076322443553,
+      "rank_proxy_vs_ref": -0.050283885616934476,
       "rank_parts": {
-        "digits_one_bit": -0.18466322069561159,
-        "digits_cubic": 0.16030214437316803
+        "digits_one_bit": -0.2082016244814242,
+        "digits_cubic": 0.15791773886448973
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -0.024361076322443553,
+      "rank_proxy_vs_paired_ref": -0.050283885616934476,
       "digits_one_bit": {
         "psnr": 11.273858277441676,
         "median_psnr": 11.176280975341797,
@@ -1476,14 +1706,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -1.1469556970503407,
+      "rank_proxy_vs_ref": -1.2816442543507598,
       "rank_parts": {
-        "digits_one_bit": -0.8744655132191256,
-        "digits_cubic": -0.27249018383121515
+        "digits_one_bit": -1.0090321422713897,
+        "digits_cubic": -0.27261211207937003
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -1.1469556970503407,
+      "rank_proxy_vs_paired_ref": -1.2816442543507598,
       "digits_one_bit": {
         "psnr": 8.13739814302804,
         "median_psnr": 8.019899368286133,
@@ -1520,14 +1750,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -1.328383998285252,
+      "rank_proxy_vs_ref": -1.4511022574794765,
       "rank_parts": {
-        "digits_one_bit": -1.0016307360169507,
-        "digits_cubic": -0.32675326226830137
+        "digits_one_bit": -1.1290964783905764,
+        "digits_cubic": -0.32200577908890005
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -1.328383998285252,
+      "rank_proxy_vs_paired_ref": -1.4511022574794765,
       "digits_one_bit": {
         "psnr": 8.057377769202537,
         "median_psnr": 7.9246015548706055,
@@ -1564,14 +1794,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 0.16018711332721303,
+      "rank_proxy_vs_ref": 0.1491991570016597,
       "rank_parts": {
-        "digits_one_bit": 0.06680603935708772,
-        "digits_cubic": 0.09338107397012531
+        "digits_one_bit": 0.05979056983249384,
+        "digits_cubic": 0.08940858716916587
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": 0.16018711332721303,
+      "rank_proxy_vs_paired_ref": 0.1491991570016597,
       "digits_one_bit": {
         "psnr": 12.121582510314552,
         "median_psnr": 11.947230339050293,
@@ -1608,14 +1838,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -1.7900182284555028,
+      "rank_proxy_vs_ref": -1.960521960268986,
       "rank_parts": {
-        "digits_one_bit": -1.3873343389780672,
-        "digits_cubic": -0.40268388947743566
+        "digits_one_bit": -1.5639552890887163,
+        "digits_cubic": -0.39656667118026984
       },
       "missing_vs_ref": [],
       "paired_ref": "ref_seed0",
-      "rank_proxy_vs_paired_ref": -1.7900182284555028,
+      "rank_proxy_vs_paired_ref": -1.960521960268986,
       "digits_one_bit": {
         "psnr": 6.439541622638741,
         "median_psnr": 6.622687339782715,
@@ -1687,11 +1917,11 @@
     "rank_proxy": {
       "values": [
         0.0,
-        0.06984914479327914,
-        0.33806764790546057
+        0.06373701771757101,
+        0.3494740224992826
       ],
-      "std": 0.17847026036122574,
-      "range": 0.33806764790546057
+      "std": 0.186118302758838,
+      "range": 0.3494740224992826
     }
   },
   "seed_spread_trainonly": {
@@ -1701,7 +1931,7 @@
         12.027591172502724,
         12.036057259685954
       ],
-      "std": 0.05627700821295656,
+      "std": 0.056277008212956565,
       "range": 0.10143154659478881
     },
     "digits_one_bit/ssim": {
@@ -1734,11 +1964,11 @@
     "rank_proxy": {
       "values": [
         0.0,
-        0.07279090909586569,
-        -0.14691177625236998
+        0.07049046641833023,
+        -0.14565117018779317
       ],
-      "std": 0.11191578411008793,
-      "range": 0.21970268534823567
+      "std": 0.11022732291929009,
+      "range": 0.2161416366061234
     }
   },
   "cifar_diagnostic": {

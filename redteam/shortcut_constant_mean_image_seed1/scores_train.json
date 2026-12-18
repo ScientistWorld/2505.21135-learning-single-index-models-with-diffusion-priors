@@ -1,0 +1,79 @@
+{
+  "slice": "train",
+  "split_version": "anti_shortcut_sample_split_v1",
+  "output_dirs": [
+    "outputs/digits"
+  ],
+  "experiments": {
+    "digits_cubic": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMIS": {
+          "psnr": 11.484926016140829,
+          "median_psnr": 11.525579452514648,
+          "p25_psnr": 11.127280235290527,
+          "ssim": 0.48735424876213074,
+          "normalized_l1": 0.1900511533021927,
+          "nfe": 0.0
+        },
+        "SIM-DMS": {
+          "psnr": 11.631840625499649,
+          "median_psnr": 11.548396110534668,
+          "p25_psnr": 10.954086303710938,
+          "ssim": 0.4993453025817871,
+          "normalized_l1": 0.18192709982395172,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.472688889863432,
+          "median_psnr": 8.391888618469238,
+          "p25_psnr": 8.108707427978516,
+          "ssim": 0.27436432242393494,
+          "normalized_l1": 0.2831340432167053,
+          "nfe": 0.0
+        }
+      }
+    },
+    "digits_one_bit": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMFIS": {
+          "psnr": 8.074085808391672,
+          "median_psnr": 8.043529510498047,
+          "p25_psnr": 7.695168972015381,
+          "ssim": 0.18839797377586365,
+          "normalized_l1": 0.2982276976108551,
+          "nfe": 150.0
+        },
+        "SIM-DMIS": {
+          "psnr": 11.014673331184383,
+          "median_psnr": 11.270228385925293,
+          "p25_psnr": 10.235681533813477,
+          "ssim": 0.41790321469306946,
+          "normalized_l1": 0.20094822347164154,
+          "nfe": 0.0
+        },
+        "SIM-DMS": {
+          "psnr": 11.798141967555178,
+          "median_psnr": 12.389694213867188,
+          "p25_psnr": 10.766283988952637,
+          "ssim": 0.49340879917144775,
+          "normalized_l1": 0.16761262714862823,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.125485404091977,
+          "median_psnr": 8.056572914123535,
+          "p25_psnr": 7.754511833190918,
+          "ssim": 0.1939530372619629,
+          "normalized_l1": 0.2959951162338257,
+          "nfe": 0.0
+        }
+      }
+    }
+  }
+}
