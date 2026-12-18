@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Red-team follow-up: 9 runs (training-seed replicates of the better variants, dropped-entry shortcut, constant-image and brute-force at seeds 1-2); finished runs are skipped"
+notes: "Red-team audit done (REDTEAM.md, 43 runs in redteam/). The no-arg hidden test scores only digits, so CIFAR (70% of weight) never counts. Ground truth, data_range, NFE and split are agent-written: copying targets gives inf PSNR. A constant image, nearest-neighbour search and the no-inversion ablation tie or beat the reference. Only large real improvements (+0.53 rank, about 5 seed std) rise above noise."
