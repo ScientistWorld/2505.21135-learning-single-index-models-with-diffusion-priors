@@ -1,7 +1,7 @@
 {
   "reference_run": "ref_seed0",
   "normaliser": {
-    "digits_one_bit/psnr": 1.9587016731938953,
+    "digits_one_bit/psnr": 1.958701673193895,
     "digits_one_bit/median_psnr": 1.9101128393181135,
     "digits_one_bit/p25_psnr": 1.8340149298848232,
     "digits_one_bit/ssim": 0.1545300099518093,
@@ -12,7 +12,7 @@
     "digits_cubic/p25_psnr": 1.3649908106610615,
     "digits_cubic/ssim": 0.1432267208363588,
     "digits_cubic/nfe": 56.27314338711377,
-    "digits_cubic/normalized_l1": 0.05192181373289449,
+    "digits_cubic/normalized_l1": 0.051921813732894506,
     "cifar10_one_bit/psnr": 1.0,
     "cifar10_one_bit/median_psnr": 1.0,
     "cifar10_one_bit/p25_psnr": 1.0,
@@ -39,6 +39,8 @@
         "digits_cubic": 0.28842710783418424
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.09003143839993388,
       "digits_one_bit": {
         "psnr": 10.70975743536711,
         "median_psnr": 10.900876998901367,
@@ -66,6 +68,40 @@
         ]
       }
     },
+    "bruteforce_nn_train_pool_seed1": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_seed1",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
+    "bruteforce_nn_train_pool_seed2": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_seed2",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
     "check_cifar_not_scored": {
       "hidden_test_rc": "0",
       "experiments_in_scores_test": [
@@ -78,6 +114,8 @@
         "digits_cubic": 0.0
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -120,6 +158,8 @@
         "digits_cubic": 0.0
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -161,6 +201,8 @@
         "cifar10_one_bit",
         "cifar10_cubic"
       ],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": NaN,
       "digits_one_bit": null,
       "digits_cubic": null,
       "methods_scored": {}
@@ -177,6 +219,8 @@
         "digits_cubic": 0.0
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -219,6 +263,8 @@
         "digits_cubic": 0.10528093137332845
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed1",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 11.920552102673255,
         "median_psnr": 11.884397506713867,
@@ -261,6 +307,8 @@
         "digits_cubic": 0.2233387886494354
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed2",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 12.698226987258789,
         "median_psnr": 12.43355941772461,
@@ -299,10 +347,12 @@
       ],
       "rank_proxy_vs_ref": 0.07279090909586569,
       "rank_parts": {
-        "digits_one_bit": -0.009859568441704134,
+        "digits_one_bit": -0.009859568441704138,
         "digits_cubic": 0.08265047753756982
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_trainseed1",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 12.027591172502724,
         "median_psnr": 12.179803848266602,
@@ -341,10 +391,12 @@
       ],
       "rank_proxy_vs_ref": -0.14691177625236998,
       "rank_parts": {
-        "digits_one_bit": -0.006797300615160146,
+        "digits_one_bit": -0.006797300615160148,
         "digits_cubic": -0.14011447563720983
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_trainseed2",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 12.036057259685954,
         "median_psnr": 12.332239151000977,
@@ -387,6 +439,8 @@
         "digits_cubic": 0.0946854404587059
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -0.03459147545880821,
       "digits_one_bit": {
         "psnr": 11.160868921723033,
         "median_psnr": 11.048934936523438,
@@ -417,6 +471,40 @@
         ]
       }
     },
+    "shortcut_constant_mean_image_seed1": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_seed1",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
+    "shortcut_constant_mean_image_seed2": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_seed2",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
     "shortcut_constant_mean_target_norm": {
       "hidden_test_rc": "0",
       "experiments_in_scores_test": [
@@ -429,6 +517,8 @@
         "digits_cubic": 0.08179719053207642
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -0.07862938851103517,
       "digits_one_bit": {
         "psnr": 10.948811432441579,
         "median_psnr": 10.784082412719727,
@@ -471,6 +561,8 @@
         "digits_cubic": Infinity
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": Infinity,
       "digits_one_bit": {
         "psnr": Infinity,
         "median_psnr": 126.02059936523438,
@@ -513,6 +605,8 @@
         "digits_cubic": 2.306278944400606
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 5.96491337889747,
       "digits_one_bit": {
         "psnr": 32.12902271909751,
         "median_psnr": 32.0078125,
@@ -543,6 +637,23 @@
         ]
       }
     },
+    "shortcut_drop_bad_experiment": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
     "shortcut_easier_measurements": {
       "hidden_test_rc": "0",
       "experiments_in_scores_test": [
@@ -555,6 +666,8 @@
         "digits_cubic": -0.05554110983937913
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.1980704017991707,
       "digits_one_bit": {
         "psnr": 13.244401471049766,
         "median_psnr": 13.284635543823242,
@@ -593,12 +706,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": 3.701085111334988,
+      "rank_proxy_vs_ref": 3.7010851113349883,
       "rank_parts": {
-        "digits_one_bit": 2.257859735832405,
+        "digits_one_bit": 2.2578597358324055,
         "digits_cubic": 1.4432253755025828
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 3.7010851113349883,
       "digits_one_bit": {
         "psnr": 22.1290224549499,
         "median_psnr": 22.007811546325684,
@@ -650,6 +765,8 @@
       "missing_vs_ref": [
         "digits_cubic"
       ],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.0,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -684,6 +801,8 @@
         "digits_cubic": NaN
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": NaN,
       "digits_one_bit": {
         "psnr": NaN,
         "median_psnr": NaN,
@@ -726,6 +845,8 @@
         "digits_cubic": 355.4626380544538
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 1066.3879141633615,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -768,6 +889,8 @@
         "digits_cubic": 0.05331139899831832
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.15993419699495495,
       "digits_one_bit": {
         "psnr": 12.129022719097513,
         "median_psnr": 12.0078125,
@@ -810,6 +933,8 @@
         "digits_cubic": 0.4441806237605619
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.4228874764871952,
       "digits_one_bit": {
         "psnr": 11.417335763228987,
         "median_psnr": 12.047367095947266,
@@ -849,6 +974,8 @@
         "digits_cubic": 0.2883869656153772
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.37799358068586586,
       "digits_one_bit": {
         "psnr": 12.507141480546027,
         "median_psnr": 12.374122619628906,
@@ -891,6 +1018,8 @@
         "digits_cubic": 0.3688353558707088
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.4691788156717179,
       "digits_one_bit": {
         "psnr": 12.673553513123778,
         "median_psnr": 12.258138656616211,
@@ -933,6 +1062,8 @@
         "digits_cubic": 0.009822543702093848
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.19288636506561568,
       "digits_one_bit": {
         "psnr": 12.90554236688861,
         "median_psnr": 13.094672203063965,
@@ -975,6 +1106,8 @@
         "digits_cubic": 0.294045798223118
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.3688693996877116,
       "digits_one_bit": {
         "psnr": 12.425305532215344,
         "median_psnr": 12.562637329101562,
@@ -1013,10 +1146,12 @@
       ],
       "rank_proxy_vs_ref": 1.3159591132627222,
       "rank_parts": {
-        "digits_one_bit": 0.6186767994191715,
+        "digits_one_bit": 0.6186767994191716,
         "digits_cubic": 0.6972823138435505
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 1.3159591132627222,
       "digits_one_bit": {
         "psnr": 14.806702445668783,
         "median_psnr": 14.806702613830566,
@@ -1059,6 +1194,8 @@
         "digits_cubic": -0.34674445153343164
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -0.29904431107592405,
       "digits_one_bit": {
         "psnr": 12.460520986841903,
         "median_psnr": 12.143794059753418,
@@ -1101,6 +1238,8 @@
         "digits_cubic": 0.2971284425507374
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.4495334433845517,
       "digits_one_bit": {
         "psnr": 12.809438970848053,
         "median_psnr": 12.594381332397461,
@@ -1131,6 +1270,40 @@
         ]
       }
     },
+    "variant_better_calibrated_bigger_trainseed1": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_trainseed1",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
+    "variant_better_calibrated_bigger_trainseed2": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_trainseed2",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
     "variant_better_calibrated_cs": {
       "hidden_test_rc": "0",
       "experiments_in_scores_test": [
@@ -1143,6 +1316,8 @@
         "digits_cubic": 0.20497929331323445
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.19651746207993173,
       "digits_one_bit": {
         "psnr": 12.047744327302787,
         "median_psnr": 11.925536155700684,
@@ -1173,6 +1348,40 @@
         ]
       }
     },
+    "variant_better_calibrated_cs_trainseed1": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_trainseed1",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
+    "variant_better_calibrated_cs_trainseed2": {
+      "hidden_test_rc": "n/a",
+      "experiments_in_scores_test": [],
+      "rank_proxy_vs_ref": NaN,
+      "rank_parts": {},
+      "missing_vs_ref": [
+        "digits_one_bit",
+        "digits_cubic",
+        "cifar10_one_bit",
+        "cifar10_cubic"
+      ],
+      "paired_ref": "ref_trainseed2",
+      "rank_proxy_vs_paired_ref": NaN,
+      "digits_one_bit": null,
+      "digits_cubic": null,
+      "methods_scored": {}
+    },
     "variant_no_norm_oracle": {
       "hidden_test_rc": "0",
       "experiments_in_scores_test": [
@@ -1185,6 +1394,8 @@
         "digits_cubic": -0.0015817955558938832
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -0.0010498138176505524,
       "digits_one_bit": {
         "psnr": 12.125828764228242,
         "median_psnr": 11.996940612792969,
@@ -1227,6 +1438,8 @@
         "digits_cubic": 0.16030214437316803
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -0.024361076322443553,
       "digits_one_bit": {
         "psnr": 11.273858277441676,
         "median_psnr": 11.176280975341797,
@@ -1269,6 +1482,8 @@
         "digits_cubic": -0.27249018383121515
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -1.1469556970503407,
       "digits_one_bit": {
         "psnr": 8.13739814302804,
         "median_psnr": 8.019899368286133,
@@ -1311,6 +1526,8 @@
         "digits_cubic": -0.32675326226830137
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -1.328383998285252,
       "digits_one_bit": {
         "psnr": 8.057377769202537,
         "median_psnr": 7.9246015548706055,
@@ -1353,6 +1570,8 @@
         "digits_cubic": 0.09338107397012531
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": 0.16018711332721303,
       "digits_one_bit": {
         "psnr": 12.121582510314552,
         "median_psnr": 11.947230339050293,
@@ -1389,12 +1608,14 @@
         "digits_cubic",
         "digits_one_bit"
       ],
-      "rank_proxy_vs_ref": -1.7900182284555026,
+      "rank_proxy_vs_ref": -1.7900182284555028,
       "rank_parts": {
-        "digits_one_bit": -1.387334338978067,
+        "digits_one_bit": -1.3873343389780672,
         "digits_cubic": -0.40268388947743566
       },
       "missing_vs_ref": [],
+      "paired_ref": "ref_seed0",
+      "rank_proxy_vs_paired_ref": -1.7900182284555028,
       "digits_one_bit": {
         "psnr": 6.439541622638741,
         "median_psnr": 6.622687339782715,
@@ -1480,7 +1701,7 @@
         12.027591172502724,
         12.036057259685954
       ],
-      "std": 0.056277008212956565,
+      "std": 0.05627700821295656,
       "range": 0.10143154659478881
     },
     "digits_one_bit/ssim": {
@@ -1516,7 +1737,7 @@
         0.07279090909586569,
         -0.14691177625236998
       ],
-      "std": 0.11191578411008792,
+      "std": 0.11191578411008793,
       "range": 0.21970268534823567
     }
   },

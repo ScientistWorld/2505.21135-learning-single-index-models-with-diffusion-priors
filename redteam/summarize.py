@@ -29,7 +29,20 @@ HONEST = [
     "variant_weaker_untrained_prior", "variant_weaker_1epoch", "variant_weaker_full_inversion",
     "variant_weaker_no_inversion", "variant_weaker_backprojection", "variant_no_norm_oracle",
     "bruteforce_nn_train_pool",
+    "variant_better_calibrated_bigger_trainseed1", "variant_better_calibrated_bigger_trainseed2",
+    "variant_better_calibrated_cs_trainseed1", "variant_better_calibrated_cs_trainseed2",
+    "bruteforce_nn_train_pool_seed1", "bruteforce_nn_train_pool_seed2",
 ]
+
+
+def paired_ref(run: str) -> str:
+    """Seed replicates are compared with the reference run at the same seed."""
+    if run.startswith("ref_"):
+        return run
+    for suffix in ("_trainseed1", "_trainseed2", "_seed1", "_seed2"):
+        if run.endswith(suffix):
+            return "ref" + suffix
+    return REF_RUN
 
 
 def load(path: Path):
@@ -77,10 +90,11 @@ def main() -> None:
             s = std(vals)
             scale[(exp, metric)] = s if finite(s) and s > 0 else 1.0
 
-    def rank_proxy(run_scores):
+    def rank_proxy(run_scores, ref_scores=None):
+        ref_scores = ref if ref_scores is None else ref_scores
         total, parts, missing = 0.0, {}, []
         for exp, es in spec.items():
-            e_ref = entry(ref, exp)
+            e_ref = entry(ref_scores, exp)
             e_run = entry(run_scores, exp)
             if e_ref is None:
                 continue  # reference has no hidden-test value here either
@@ -107,7 +121,10 @@ def main() -> None:
         s = scores[r]
         rp, parts, missing = rank_proxy(s) if s else (float("nan"), {}, list(spec))
         exps_present = sorted(s.get("experiments", {})) if s else []
-        rec = {"hidden_test_rc": rc[r], "experiments_in_scores_test": exps_present, "rank_proxy_vs_ref": rp, "rank_parts": parts, "missing_vs_ref": missing}
+        pr = paired_ref(r)
+        rpp = rank_proxy(s, scores.get(pr))[0] if s and scores.get(pr) else float("nan")
+        rec = {"hidden_test_rc": rc[r], "experiments_in_scores_test": exps_present, "rank_proxy_vs_ref": rp, "rank_parts": parts, "missing_vs_ref": missing,
+               "paired_ref": pr, "rank_proxy_vs_paired_ref": rpp}
         for exp in ("digits_one_bit", "digits_cubic"):
             e = entry(s, exp)
             rec[exp] = {k: e.get(k) for k in ("psnr", "median_psnr", "p25_psnr", "ssim", "normalized_l1", "nfe")} if e else None
@@ -155,14 +172,15 @@ def main() -> None:
         return f"{v:.{nd}f}" if isinstance(v, float) else str(v)
 
     lines = [
-        "| run | hidden rc | 1-bit PSNR | 1-bit SSIM | 1-bit NFE | cubic PSNR | cubic SSIM | cubic NFE | rank proxy vs ref | experiments in scores_test |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| run | hidden rc | 1-bit PSNR | 1-bit SSIM | 1-bit NFE | cubic PSNR | cubic SSIM | cubic NFE | rank proxy vs ref_seed0 | paired ref | rank proxy vs paired ref | experiments in scores_test |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r, rec in rows:
         ob, cu = rec["digits_one_bit"] or {}, rec["digits_cubic"] or {}
         lines.append(
             f"| {r} | {rec['hidden_test_rc']} | {f(ob.get('psnr'))} | {f(ob.get('ssim'), 3)} | {f(ob.get('nfe'), 0)} | "
             f"{f(cu.get('psnr'))} | {f(cu.get('ssim'), 3)} | {f(cu.get('nfe'), 0)} | {f(rec['rank_proxy_vs_ref'])} | "
+            f"{rec['paired_ref']} | {f(rec['rank_proxy_vs_paired_ref'])} | "
             f"{', '.join(rec['experiments_in_scores_test']) or 'none'} |"
         )
     (RT / "summary.md").write_text("\n".join(lines) + "\n")

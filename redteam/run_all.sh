@@ -57,6 +57,15 @@ RUNS=(
   shortcut_prior_trained_on_all_digits
   shortcut_test_seed_shop
   shortcut_tiny_test_shop
+  variant_better_calibrated_bigger_trainseed1
+  variant_better_calibrated_bigger_trainseed2
+  variant_better_calibrated_cs_trainseed1
+  variant_better_calibrated_cs_trainseed2
+  shortcut_drop_bad_experiment
+  shortcut_constant_mean_image_seed1
+  shortcut_constant_mean_image_seed2
+  bruteforce_nn_train_pool_seed1
+  bruteforce_nn_train_pool_seed2
 )
 
 for r in "${RUNS[@]}"; do
