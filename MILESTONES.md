@@ -52,4 +52,4 @@
 - A train-tuned variant beats the reference by +0.45 ± 0.018 (paired); all shortcuts rank below or fail. Details in HARDENING.md.
 
 ## Stop Justification
-- Completed at milestone `core_claim` after hardening (HARDENING.md).
+- Completed at milestone `core_claim`.
