@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim
-notes: "Smoke test (16 instances per experiment) of the hardened CIFAR evaluator, reference solvers, variants and shortcuts"
+notes: "Resume full hardening run after the worker node died: finished stages are skipped via .done markers; remaining are shortcuts on test and train, forged-file check, summary"
