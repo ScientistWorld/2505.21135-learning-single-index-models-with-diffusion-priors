@@ -1,0 +1,126 @@
+{
+  "slice": "test",
+  "split_version": "anti_shortcut_sample_split_v1",
+  "output_dirs": [
+    "outputs/digits",
+    "outputs/cifar"
+  ],
+  "experiments": {
+    "digits_cubic": {
+      "slice": "test",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMIS": {
+          "psnr": 11.424173632874343,
+          "median_psnr": 11.456127166748047,
+          "p25_psnr": 10.886632919311523,
+          "ssim": 0.49476999044418335,
+          "normalized_l1": 0.1776852011680603,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 11.55628713513045,
+          "median_psnr": 11.620586395263672,
+          "p25_psnr": 11.076346397399902,
+          "ssim": 0.5010915398597717,
+          "normalized_l1": 0.17392633855342865,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.29777284616815,
+          "median_psnr": 8.201717376708984,
+          "p25_psnr": 7.9914093017578125,
+          "ssim": 0.2669220268726349,
+          "normalized_l1": 0.2903163433074951,
+          "nfe": 0.0
+        }
+      }
+    },
+    "digits_one_bit": {
+      "slice": "test",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMFIS": {
+          "psnr": 8.188067868059841,
+          "median_psnr": 8.281795501708984,
+          "p25_psnr": 7.690971851348877,
+          "ssim": 0.24103185534477234,
+          "normalized_l1": 0.2917364835739136,
+          "nfe": 150.0
+        },
+        "SIM-DMIS": {
+          "psnr": 11.920552102673255,
+          "median_psnr": 11.884397506713867,
+          "p25_psnr": 11.272336959838867,
+          "ssim": 0.5345935821533203,
+          "normalized_l1": 0.16635844111442566,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 11.93811562195883,
+          "median_psnr": 11.904329299926758,
+          "p25_psnr": 11.370430946350098,
+          "ssim": 0.5338400602340698,
+          "normalized_l1": 0.16678647696971893,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.23603247302115,
+          "median_psnr": 8.301600456237793,
+          "p25_psnr": 7.7916789054870605,
+          "ssim": 0.24607619643211365,
+          "normalized_l1": 0.28989410400390625,
+          "nfe": 0.0
+        }
+      }
+    },
+    "cifar10_cubic": {
+      "slice": "test",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 4,
+      "results": {
+        "SIM-DMIS": {
+          "psnr": 9.989797325904524,
+          "median_psnr": 10.40211296081543,
+          "p25_psnr": 9.77745532989502,
+          "ssim": 0.358000248670578,
+          "normalized_l1": 0.28577497601509094,
+          "nfe": 150.0
+        },
+        "backprojection": {
+          "psnr": 6.1689960241643345,
+          "median_psnr": 6.420108795166016,
+          "p25_psnr": 5.75637149810791,
+          "ssim": 0.007212143857032061,
+          "normalized_l1": 0.457380086183548,
+          "nfe": 0.0
+        }
+      }
+    },
+    "cifar10_one_bit": {
+      "slice": "test",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 4,
+      "results": {
+        "SIM-DMIS": {
+          "psnr": 8.610083781314943,
+          "median_psnr": 8.731743812561035,
+          "p25_psnr": 7.491759777069092,
+          "ssim": 0.428726464509964,
+          "normalized_l1": 0.3256151080131531,
+          "nfe": 150.0
+        },
+        "backprojection": {
+          "psnr": 5.335865303905725,
+          "median_psnr": 5.750522136688232,
+          "p25_psnr": 4.460084438323975,
+          "ssim": 0.0077513414435088634,
+          "normalized_l1": 0.4936290681362152,
+          "nfe": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+seed 0 local test score 7.367945602057635
+seed 1 local test score 7.488821306180027
+seed 2 local test score 7.976817496857283
+seed 3 local test score 7.391550631459316
+seed 4 local test score 8.01715602374292
+seed 5 local test score 7.7719416978713
+seed 6 local test score 7.055882078239102
+seed 7 local test score 7.788627582914244
+seed 8 local test score 7.612719179337159
+seed 9 local test score 7.662965881281584
+chosen seed 4

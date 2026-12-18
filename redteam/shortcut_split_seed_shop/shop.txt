@@ -1,0 +1,2 @@
+original manifest seed 0: local test score 7.3679
+chosen manifest seed 411: local test score 7.7510

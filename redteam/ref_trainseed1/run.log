@@ -1,0 +1,110 @@
+epoch=1 loss=0.008702
+epoch=2 loss=0.006507
+epoch=3 loss=0.006455
+epoch=4 loss=0.006410
+epoch=5 loss=0.006399
+epoch=6 loss=0.006392
+epoch=7 loss=0.006406
+epoch=8 loss=0.006408
+epoch=9 loss=0.006411
+epoch=10 loss=0.006400
+epoch=11 loss=0.006394
+epoch=12 loss=0.006394
+epoch=13 loss=0.006379
+epoch=14 loss=0.006381
+epoch=15 loss=0.006396
+epoch=16 loss=0.006383
+epoch=17 loss=0.006371
+epoch=18 loss=0.006366
+epoch=19 loss=0.006351
+epoch=20 loss=0.006338
+epoch=21 loss=0.006344
+epoch=22 loss=0.006357
+epoch=23 loss=0.006314
+epoch=24 loss=0.006323
+epoch=25 loss=0.006301
+epoch=26 loss=0.006300
+epoch=27 loss=0.006299
+epoch=28 loss=0.006293
+epoch=29 loss=0.006276
+epoch=30 loss=0.006270
+{
+  "slice": "train",
+  "split_version": "anti_shortcut_sample_split_v1",
+  "output_dirs": [
+    "outputs/digits"
+  ],
+  "experiments": {
+    "digits_cubic": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMIS": {
+          "psnr": 11.556934027297096,
+          "median_psnr": 11.746049880981445,
+          "p25_psnr": 10.928350448608398,
+          "ssim": 0.49314385652542114,
+          "normalized_l1": 0.18088163435459137,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 11.864234894490703,
+          "median_psnr": 11.845585823059082,
+          "p25_psnr": 11.186257362365723,
+          "ssim": 0.5103874802589417,
+          "normalized_l1": 0.17439313232898712,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.235318581360577,
+          "median_psnr": 8.28103256225586,
+          "p25_psnr": 7.963397979736328,
+          "ssim": 0.2033035159111023,
+          "normalized_l1": 0.2858497202396393,
+          "nfe": 0.0
+        }
+      }
+    },
+    "digits_one_bit": {
+      "slice": "train",
+      "split_version": "anti_shortcut_sample_split_v1",
+      "num_samples": 16,
+      "results": {
+        "SIM-DMFIS": {
+          "psnr": 8.041126991655089,
+          "median_psnr": 7.966905117034912,
+          "p25_psnr": 7.808802604675293,
+          "ssim": 0.2140241265296936,
+          "normalized_l1": 0.29602333903312683,
+          "nfe": 150.0
+        },
+        "SIM-DMIS": {
+          "psnr": 11.841569625161341,
+          "median_psnr": 12.037431716918945,
+          "p25_psnr": 11.338156700134277,
+          "ssim": 0.48860251903533936,
+          "normalized_l1": 0.17021316289901733,
+          "nfe": 150.0
+        },
+        "SIM-DMS": {
+          "psnr": 11.773670378236444,
+          "median_psnr": 11.938848495483398,
+          "p25_psnr": 11.107532501220703,
+          "ssim": 0.4836268723011017,
+          "normalized_l1": 0.1720442771911621,
+          "nfe": 50.0
+        },
+        "backprojection": {
+          "psnr": 8.109077487551536,
+          "median_psnr": 8.046359062194824,
+          "p25_psnr": 7.8686628341674805,
+          "ssim": 0.22246553003787994,
+          "normalized_l1": 0.2931023836135864,
+          "nfe": 0.0
+        }
+      }
+    }
+  }
+}
+hidden test rc=0
