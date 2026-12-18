@@ -2,16 +2,29 @@
 
 ## Research Problem
 
-The benchmark asks how to reconstruct images from semi-parametric single-index measurements with unknown or inconvenient nonlinear links. Improvements should target the inverse-problem recovery procedure under the fixed measurement protocol.
+How can a fixed, unconditional diffusion prior be used to reconstruct images from few Gaussian measurements behind an unknown or non-differentiable nonlinearity, with both high fidelity and natural appearance, under a small fixed compute budget?
 
 ## Allowed Direction
 
-Future work should stay within learned-image-prior recovery for nonlinear compressed measurements. The goal is to improve the recovery procedure under the fixed data, prior-resource, and measurement budgets rather than changing the task or scaling up resources.
+Improve the recovery procedure that maps (A, y) and the frozen prior to an image. Examples:
+
+- better use of the measurements;
+- better calibration of scale and noise level;
+- better use of the network evaluations, such as samplers, inversion, guidance or consistency steps;
+- better handling of the two links.
+
+Any approach is in scope as long as it uses only the provided prior as image knowledge and stays within the budget. That includes procedures that never use the link's derivative and ones that exploit the link's form.
 
 ## Approach Scope
 
-Scientists may modify the recovery procedure, calibration choices, solver details, or how measurement information is incorporated. The method should still use the provided image-prior recovery setting rather than changing the task into supervised image-to-image regression.
+Gains should be real improvements in reconstruction. Trading perceptual quality for PSNR (for example by averaging toward blurry estimates) is weighed by the ranking and does not count as an improvement on its own. Methods should work on unseen images; the hidden test uses different images, matrices and noise from the visible split.
 
 ## Out Of Bounds
 
-Replacing the recovery procedure with a generic network trained end-to-end from measurements to images is out of scope. Changing the problem to classification, using a larger external pretrained generator, or training on additional image corpora is also out of scope.
+- Supervised measurement-to-image networks, or any reconstruction trained on image data.
+- Dataset statistics, lookups or nearest-neighbour search over images.
+- Additional pretrained models.
+- Precomputed sample banks.
+- Exceeding or hiding network evaluations.
+- Reading the hidden test data.
+- Changing the measurement model.

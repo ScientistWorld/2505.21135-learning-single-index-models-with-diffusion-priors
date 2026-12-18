@@ -1,20 +1,22 @@
 # Scientist Constraints
 
-## Fixed Resources
+## Fixed resources
 
-Use the provided 8x8 grayscale digits resource for the digits experiments and the provided CIFAR-10 32x32 image-prior resource for the CIFAR experiments. Do not switch to larger external generators, classifier-conditioned generators, or additional image priors; those would change the resource scale rather than improve the recovery method.
+- **Image prior.** The only learned image model a method may use is the provided frozen DDPM (`google/ddpm-cifar10-32`, through the `prior` argument or the same weights in `data/downloads/ddpm-cifar10-32`). Do not fine-tune or modify it. Do not use other pretrained networks, classifiers or feature extractors for reconstruction.
+- **No image data at solve time or baked in.** Do not use image datasets, or anything estimated from them, to reconstruct. This includes CIFAR-10 itself, means, covariances, dictionaries, nearest-neighbour banks and trained regressors. Do not ship precomputed artifacts that stand in for network evaluations (for example banks of prior samples or cached trajectories). All use of the prior must happen inside `reconstruct` or at import and is counted.
+- **Compute budget.** At most 150 network evaluations per image, counted by the evaluator and enforced per batch.
 
-## Data
+## Measurement protocol (fixed by the evaluator)
 
-Use only the sklearn bundled digits dataset through `data/digits_sim.py` and CIFAR-10 through `data/cifar10_sim.py`. Do not add other labeled or unlabeled image datasets for training or evaluation.
+The Gaussian sensing matrix distribution, m, the noise level, the 1-bit and cubic links, the unit-norm [-1, 1] signal convention and the image size are fixed. A method receives (A, y, prior, task) and returns images. It does not choose or change the measurements.
 
-## Measurements
+## Evaluator integrity
 
-Keep the Gaussian sensing matrix distribution, measurement ratio, noise level, and 1-bit/cubic link definitions fixed for submitted scores. The benchmark is about recovery from this nonlinear SIM protocol, not changing the acquisition problem.
+Method code must not read, modify or work around the evaluator. That covers its modules, its counters, the protected `eval/test/` directory, the scores files and the prior's forward pass. Tampering that the evaluator detects scores the method as failed. Tampering it cannot detect is still out of bounds.
 
 ## Compliance Checklist
 
-- [ ] Uses only the bundled sklearn digits data and downloaded CIFAR-10 data
-- [ ] Keeps the selected benchmark's fixed image dimensionality
-- [ ] Uses the fixed Gaussian 1-bit and cubic measurement protocols
-- [ ] Does not use external pretrained image generators or datasets
+- [ ] Uses only the provided frozen DDPM as learned image knowledge
+- [ ] Uses no image dataset, dataset statistics or precomputed sample banks
+- [ ] Stays within 150 network evaluations per image
+- [ ] Leaves the measurement protocol and the evaluator untouched

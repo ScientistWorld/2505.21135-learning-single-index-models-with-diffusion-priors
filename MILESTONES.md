@@ -46,5 +46,10 @@
 - Fixed train/test evaluators so they filter diagnostic artifacts to the same scoring contract as the main evaluator.
 - Tightened method-safe guidance text in the scoring documents without changing the benchmark metrics or reproduced scores.
 
+### [2026-12-18] - core_claim (hardening)
+- Rebuilt the gym on the paper's CIFAR-10 appendix setting with an evaluator-owned hidden test (512 random views of CIFAR-10 test images per experiment; 1-bit m=500, cubic m=500, 1-bit m=1000), evaluator-counted NFE (150 budget), LPIPS, fail-closed scoring and test-directory protection; restored the paper's constants (C_s = 55, C_s' = 50) and the prior-domain measurement.
+- Hidden-test reference SIM-DMIS: 16.66 / 0.522 / 0.090 (paper 16.24 / 0.55 / 0.40), cubic 18.19 / 0.515 / 0.171, m=1000 17.34 / 0.599 / 0.069; backprojection and SIM-DMFIS far below; SIM-DMS slightly below.
+- A train-tuned variant beats the reference by +0.45 ± 0.018 (paired); all shortcuts rank below or fail. Details in HARDENING.md.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim` after hardening (HARDENING.md).

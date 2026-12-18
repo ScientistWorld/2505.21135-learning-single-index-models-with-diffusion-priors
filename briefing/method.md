@@ -1,15 +1,18 @@
-# Paper's Method
+# Paper's Method (high level)
 
 ## Key Contribution
 
-The paper proposes SIM-DMIS, a diffusion-prior reconstruction method for semi-parametric single-index measurements with unknown nonlinear links.
+The paper proposes training-free solvers for semi-parametric single-index measurements. They need only the measurements, the Gaussian sensing matrix and an unconditional pretrained diffusion model. They do not use the link function's form or derivative, and they spend a small, fixed number of network evaluations: 150 for the main method, 50 for a cheaper variant.
 
-## Approach
+## Reference implementation in this gym
 
-The method first computes the Gaussian backprojection `A^T y / m`, which is treated as a noisy version of the normalized target signal. It chooses an intermediate diffusion time `t*` by matching the VP schedule noise ratio `sigma_t / alpha_t = C_s / sqrt(m)`. The scaled backprojection is then partially inverted from `t*` to the terminal diffusion time and sampled back to the data endpoint with the unconditional diffusion prior.
-
-The reproduction implements this computation directly: VP schedule, learned `x0` predictor, DDIM-style sampling, DM2M-style multistep inversion, SIM-DMIS, and the SIM-DMS/SIM-DMFIS variants.
+- `solvers/SIM-DMIS.py` is the paper's main method, with the paper's CIFAR-10 constants (150 NFE). It is the reference.
+- `solvers/SIM-DMS.py` is the paper's cheaper variant (50 NFE).
+- `solvers/SIM-DMFIS.py` is the paper's full-inversion variant (150 NFE).
+- `method/` holds their shared building blocks; `method/settings.py` holds the constants.
 
 ## Main Claims
 
-The primary claim is that partial inversion followed by unconditional sampling reconstructs nonlinear SIM measurements better than direct backprojection and full inversion, while using far fewer neural function evaluations than posterior-sampling baselines. Secondary claims include robustness across 1-bit and cubic nonlinear links.
+- The proposed method beats posterior-sampling baselines on PSNR, SSIM and LPIPS at the same measurement count while using far fewer network evaluations. The CIFAR-10 1-bit m = 500 numbers are 16.24 / 0.55 / 0.40 at 150 NFE, against QCS-SGM's 8.40 / 0.25 / 0.55 at 1160 NFE.
+- It works for both a discontinuous link (1-bit) and a smooth one (cubic), and improves with more measurements.
+- The main method beats its cheaper variant and its full-inversion variant.
