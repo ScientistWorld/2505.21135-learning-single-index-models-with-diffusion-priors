@@ -233,3 +233,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hardening job scratch (generated solvers, per-image tensors, stage markers)
+hardening/work/
+hardening/work_smoke/

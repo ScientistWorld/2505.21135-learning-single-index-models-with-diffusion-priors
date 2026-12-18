@@ -1,30 +1,8 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Run the paper's method. SIM-DMIS needs no training: it uses the frozen
+# pretrained DDPM prior, and the evaluator calls solvers/SIM-DMIS.py on the
+# measurements it builds. This script scores it on the visible split.
 
 set -e
-
 cd /home/user
-
-OUTPUT_DIR="outputs/digits"
-PREV=""
-for ARG in "$@"; do
-  if [ "$PREV" = "--output-dir" ]; then
-    OUTPUT_DIR="$ARG"
-    break
-  fi
-  case "$ARG" in
-    --output-dir=*)
-      OUTPUT_DIR="${ARG#--output-dir=}"
-      break
-      ;;
-  esac
-  PREV="$ARG"
-done
-
-python -m method.run_digits "$@"
-bash scripts/evaluate.sh "$OUTPUT_DIR"
+bash scripts/evaluate.sh

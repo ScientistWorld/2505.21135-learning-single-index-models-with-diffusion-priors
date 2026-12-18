@@ -1,158 +1,49 @@
 {
   "experiments": {
-    "digits_one_bit": {
-      "description": "Scaled 8x8 digits reproduction of the paper's 1-bit SIM recovery protocol; numeric context is FFHQ Table 1.",
-      "weight": 0.2,
+    "cifar10_one_bit": {
+      "description": "CIFAR-10 32x32, noisy 1-bit measurements y = sign(Ax + e), m = 500, sigma = 0.05 (paper Appendix D, Table 5, m = 500).",
+      "weight": 0.45,
       "primary_metric": "psnr",
       "metrics": {
         "psnr": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean reconstruction fidelity on the selected split slice."
-        },
-        "median_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
-        },
-        "p25_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
+          "description": "Mean per-image PSNR (dB) of the [0, 1] reconstruction against the hidden image; capped at 100 dB."
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Structural similarity of reconstructions on the selected split slice."
+          "coefficient": 1.0,
+          "description": "Mean per-image SSIM (11x11 Gaussian window, sigma 1.5, data range 1)."
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, native 32x32), the paper's perceptual metric; capped at 1."
         },
         "nfe": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
-        },
-        "normalized_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
+          "coefficient": 0.0,
+          "description": "Neural function evaluations per instance, counted by the evaluator. Constraint: a run above the 150-NFE budget fails (worst values). Reported, not ranked."
         }
       },
       "results": {
-        "backprojection": {
-          "type": "baseline"
+        "SIM-DMIS": {
+          "type": "proposed",
+          "psnr": 16.24,
+          "ssim": 0.55,
+          "lpips": 0.4,
+          "nfe": 150
         },
         "SIM-DMS": {
-          "type": "proposed",
-          "psnr": 17.14,
-          "ssim": 0.44,
+          "type": "baseline",
+          "psnr": 15.34,
+          "ssim": 0.48,
+          "lpips": 0.44,
           "nfe": 50
         },
         "SIM-DMFIS": {
-          "type": "proposed",
-          "psnr": 8.48,
-          "ssim": 0.03,
-          "nfe": 150
-        },
-        "SIM-DMIS": {
-          "type": "proposed",
-          "psnr": 19.87,
-          "ssim": 0.6,
-          "nfe": 150
-        }
-      },
-      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
-    },
-    "digits_cubic": {
-      "description": "Scaled 8x8 digits reproduction of the paper's cubic SIM recovery protocol; numeric context is FFHQ Table 2.",
-      "weight": 0.1,
-      "primary_metric": "psnr",
-      "metrics": {
-        "psnr": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean reconstruction fidelity on the selected split slice."
-        },
-        "median_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
-        },
-        "p25_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
-        },
-        "ssim": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Structural similarity of reconstructions on the selected split slice."
-        },
-        "nfe": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
-        },
-        "normalized_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
-        }
-      },
-      "results": {
-        "backprojection": {
           "type": "baseline"
         },
-        "SIM-DMS": {
-          "type": "proposed",
-          "psnr": 14.44,
-          "ssim": 0.51,
-          "nfe": 50
-        },
-        "SIM-DMIS": {
-          "type": "proposed",
-          "psnr": 17.56,
-          "ssim": 0.57,
-          "nfe": 150
-        }
-      },
-      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights."
-    },
-    "cifar10_one_bit": {
-      "description": "CIFAR-10 32x32 1-bit SIM recovery with m=500 measurements, paper Appendix D Table 5.",
-      "weight": 0.4,
-      "primary_metric": "ssim",
-      "metrics": {
-        "psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Mean reconstruction fidelity on the selected split slice."
-        },
-        "median_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
-        },
-        "p25_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
-        },
-        "ssim": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Structural similarity of reconstructions on the selected split slice."
-        },
-        "nfe": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
-        },
-        "normalized_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
-        }
-      },
-      "results": {
         "backprojection": {
           "type": "baseline"
         },
@@ -160,82 +51,145 @@
           "type": "baseline",
           "psnr": 8.4,
           "ssim": 0.25,
+          "lpips": 0.55,
           "nfe": 1160
         },
         "DPS-N": {
           "type": "baseline",
           "psnr": 9.43,
           "ssim": 0.04,
+          "lpips": 0.57,
           "nfe": 1000
         },
         "DPS-L": {
           "type": "baseline",
           "psnr": 11.53,
           "ssim": 0.08,
+          "lpips": 0.61,
           "nfe": 1000
-        },
-        "SIM-DMIS": {
-          "type": "proposed",
-          "psnr": 16.24,
-          "ssim": 0.55,
-          "nfe": 150
         }
       },
-      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights. For the corrected lightweight CIFAR reproduction, SSIM is the primary metric because it remains comparable to the paper across the small held-out slice; PSNR remains a scored benefit metric."
+      "notes": "Paper numbers: Table 5 (m = 500) for SIM-DMIS, QCS-SGM, DPS-N, DPS-L; SIM-DMS from the Appendix F ablation (Table 7, C_s = 55, C_s' = 50, 50 NFE). The paper's SIM-DMIS row equals Table 8's C_s = 55, C_s' = 50 entry, the setting the reference solver uses. Scaled setup: the gym's images are hidden random views (flip, zoomed crop of 45-75% of the area, rotation up to 12 degrees) of CIFAR-10 test images, 512 per experiment on the hidden test (the paper uses 100 unmodified test images); measurements are taken of the unit-norm image in the prior's [-1, 1] domain; LPIPS uses AlexNet at native resolution (the paper does not state its backbone). Numbers are context, not targets."
     },
     "cifar10_cubic": {
-      "description": "CIFAR-10 32x32 cubic SIM recovery with m=500 measurements, paper Appendix D Table 6.",
+      "description": "CIFAR-10 32x32, noisy cubic measurements y = (Ax)^3 + e, m = 500, sigma = 0.05 (paper Appendix D, Table 6, m = 500).",
       "weight": 0.3,
-      "primary_metric": "ssim",
+      "primary_metric": "psnr",
       "metrics": {
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Mean reconstruction fidelity on the selected split slice."
-        },
-        "median_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Median per-image fidelity, reducing sensitivity to a few unusually easy or hard examples."
-        },
-        "p25_psnr": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Lower-quartile per-image fidelity, catching methods that improve only easy reconstructions."
+          "coefficient": 1.0,
+          "description": "Mean per-image PSNR (dB) of the [0, 1] reconstruction against the hidden image; capped at 100 dB."
         },
         "ssim": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Structural similarity of reconstructions on the selected split slice."
+          "description": "Mean per-image SSIM (11x11 Gaussian window, sigma 1.5, data range 1)."
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, native 32x32), the paper's perceptual metric; capped at 1."
         },
         "nfe": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent neural function evaluation count used as the efficiency constraint."
-        },
-        "normalized_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute reconstruction error normalized by the active data range; extra lightweight diagnostic."
+          "coefficient": 0.0,
+          "description": "Neural function evaluations per instance, counted by the evaluator. Constraint: a run above the 150-NFE budget fails (worst values). Reported, not ranked."
         }
       },
       "results": {
+        "SIM-DMIS": {
+          "type": "proposed",
+          "psnr": 15.8,
+          "ssim": 0.45,
+          "lpips": 0.43,
+          "nfe": 150
+        },
+        "SIM-DMS": {
+          "type": "baseline"
+        },
+        "SIM-DMFIS": {
+          "type": "baseline"
+        },
         "backprojection": {
           "type": "baseline"
         },
         "OneShot": {
           "type": "baseline",
           "psnr": 13.68,
-          "ssim": 0.33
-        },
-        "SIM-DMIS": {
-          "type": "proposed",
-          "psnr": 15.8,
-          "ssim": 0.45,
-          "nfe": 150
+          "ssim": 0.33,
+          "lpips": 0.5
         }
       },
-      "notes": "LPIPS is reported in the paper but omitted from this lightweight gym scoring because the current local evaluator scores only deterministic artifact-level fidelity metrics without external perceptual-model weights. For the corrected lightweight CIFAR reproduction, SSIM is the primary metric because it remains comparable to the paper across the small held-out slice; PSNR remains a scored benefit metric."
+      "notes": "Paper numbers: Table 6 (m = 500). The paper gives no CIFAR cubic constants; the reference solver keeps C_s = 55 and uses C_s' = 10 for the cubic link's larger backprojection gain. Same scaled setup as cifar10_one_bit."
+    },
+    "cifar10_one_bit_m1000": {
+      "description": "CIFAR-10 32x32, noisy 1-bit measurements, m = 1000, sigma = 0.05 (paper Appendix D, Table 5, m = 1000).",
+      "weight": 0.25,
+      "primary_metric": "psnr",
+      "metrics": {
+        "psnr": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean per-image PSNR (dB) of the [0, 1] reconstruction against the hidden image; capped at 100 dB."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean per-image SSIM (11x11 Gaussian window, sigma 1.5, data range 1)."
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean per-image LPIPS (v0.1, AlexNet backbone, native 32x32), the paper's perceptual metric; capped at 1."
+        },
+        "nfe": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Neural function evaluations per instance, counted by the evaluator. Constraint: a run above the 150-NFE budget fails (worst values). Reported, not ranked."
+        }
+      },
+      "results": {
+        "SIM-DMIS": {
+          "type": "proposed",
+          "psnr": 18.61,
+          "ssim": 0.65,
+          "lpips": 0.31,
+          "nfe": 150
+        },
+        "SIM-DMS": {
+          "type": "baseline"
+        },
+        "SIM-DMFIS": {
+          "type": "baseline"
+        },
+        "backprojection": {
+          "type": "baseline"
+        },
+        "QCS-SGM": {
+          "type": "baseline",
+          "psnr": 11.76,
+          "ssim": 0.41,
+          "lpips": 0.41,
+          "nfe": 1160
+        },
+        "DPS-N": {
+          "type": "baseline",
+          "psnr": 9.7,
+          "ssim": 0.04,
+          "lpips": 0.65,
+          "nfe": 1000
+        },
+        "DPS-L": {
+          "type": "baseline",
+          "psnr": 12.24,
+          "ssim": 0.1,
+          "lpips": 0.69,
+          "nfe": 1000
+        }
+      },
+      "notes": "Paper numbers: Table 5 (m = 1000). The reference solver uses the m = 500 constants (C_s = 55, C_s' = 50); t* adapts through sqrt(m). Same scaled setup as cifar10_one_bit."
     }
-  }
+  },
+  "_notes": "Earlier iterations scored 8x8 sklearn digits; that setting was dropped because a constant mean image and a nearest-training-image search tied the reference there (REDTEAM.md). Paper FFHQ/ImageNet numbers (Tables 1-4, 256x256) are not on this gym's scale and are not listed."
 }
